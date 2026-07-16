@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Architect - Tasks</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1326;
+            color: #dae2fd;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        /* Custom Scrollbar for the Data-Dense Table */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131b2e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #424754;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c909f;
+        }
+        .frozen-column {
+            position: sticky;
+            left: 0;
+            z-index: 20;
+            background-color: inherit;
+        }
+        .frozen-column-2 {
+            position: sticky;
+            left: 180px;
+            z-index: 20;
+            background-color: inherit;
+        }
+        .table-row-hover:hover {
+            background-color: #2d3449 !important;
+        }
+    </style>
+</head>
+<body class="flex h-screen w-full">
+<!-- THEME CONFIGURATION -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#ffb786",
+                      "surface-container-highest": "#2d3449",
+                      "surface-container-lowest": "#060e20",
+                      "on-tertiary-fixed-variant": "#723600",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "surface-tint": "#adc6ff",
+                      "on-secondary": "#213145",
+                      "secondary-fixed": "#d3e4fe",
+                      "error-container": "#93000a",
+                      "on-primary": "#002e6a",
+                      "on-tertiary": "#502400",
+                      "secondary": "#b7c8e1",
+                      "on-primary-fixed": "#001a42",
+                      "inverse-primary": "#005ac2",
+                      "on-error": "#690005",
+                      "surface-container-low": "#131b2e",
+                      "on-surface": "#dae2fd",
+                      "surface-bright": "#31394d",
+                      "outline": "#8c909f",
+                      "surface": "#0b1326",
+                      "surface-variant": "#2d3449",
+                      "primary-fixed-dim": "#adc6ff",
+                      "primary": "#adc6ff",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-secondary-container": "#a9bad3",
+                      "surface-container": "#171f33",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#004395",
+                      "tertiary-fixed": "#ffdcc6",
+                      "primary-fixed": "#d8e2ff",
+                      "tertiary-container": "#df7412",
+                      "error": "#ffb4ab",
+                      "surface-container-high": "#222a3d",
+                      "tertiary": "#ffb786",
+                      "on-tertiary-fixed": "#311400",
+                      "background": "#0b1326",
+                      "inverse-surface": "#dae2fd",
+                      "inverse-on-surface": "#283044",
+                      "primary-container": "#4d8eff",
+                      "surface-dim": "#0b1326",
+                      "on-surface-variant": "#c2c6d6",
+                      "outline-variant": "#424754",
+                      "on-background": "#dae2fd",
+                      "on-tertiary-container": "#461f00",
+                      "on-primary-container": "#00285d",
+                      "secondary-container": "#3a4a5f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "gutter": "1px",
+                      "sidebar-width": "240px",
+                      "comfortable-padding": "8px 12px",
+                      "compact-padding": "4px 8px",
+                      "toolbar-height": "40px"
+              },
+              "fontFamily": {
+                      "mono-sm": ["JetBrains Mono"],
+                      "label-xs": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "display-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "label-xs": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<!-- SideNavBar (Shared Component) -->
+<aside class="flex flex-col h-full overflow-y-auto bg-surface-container-low dark:bg-surface-container-low h-screen w-sidebar-width border-r border-outline-variant shrink-0">
+<div class="p-comfortable-padding flex flex-col gap-4">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">architecture</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface">AI Architect</h1>
+<p class="text-[10px] text-outline uppercase tracking-widest">V0.9.4-alpha</p>
+</div>
+</div>
+<button class="w-full py-2 px-3 bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform duration-100">
+<span class="material-symbols-outlined">add_circle</span>
+                New Project
+            </button>
+<nav class="flex flex-col gap-1 mt-4">
+<!-- Overview Tab -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Overview
+                </a>
+<!-- Tasks Tab (ACTIVE) -->
+<a class="flex items-center gap-3 px-3 py-2 text-primary font-bold border-l-2 border-primary bg-secondary-container/10 font-body-sm text-body-sm hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">assignment</span>
+                    Tasks
+                </a>
+<!-- Reports Tab -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+                    Reports
+                </a>
+<!-- Recommendations Tab -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+                    Recommendations
+                </a>
+<!-- Settings Tab -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</nav>
+</div>
+<div class="mt-auto p-comfortable-padding border-t border-outline-variant">
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">lan</span>
+                    Local Network
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Documentation
+                </a>
+</nav>
+<div class="mt-4 flex items-center gap-3 px-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a software engineer in a dark workspace, moody lighting with neon blue accents, ultra-detailed textures, photographic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVM4rvf-1XilsGb3WrVNpykRH3HttqvaEbrHzycjBhJ6zEPsPEbXKi6xrMw_yQAR85jl1z6lQuuG2g7pRV-zoJNIxdyaMDW_opYPcRLBwrRo5y2Hv_rAW1BCWy54iMcsW9_xvL5qkUqUBNlujKf-VedTyuGgeWWt62t_IfOzJ8lSaiHsjp1k5MgCaAO_8QSUn9E6IGFy2ANx9ZUsVh8H9DgJGdqHzHP_sZ4LP-ErN8jY_brAMmcP7widdrT0FAdfIq_DApYnLilZcs"/>
+</div>
+<div class="overflow-hidden">
+<p class="font-label-md text-label-md text-on-surface truncate">Dev_Lead</p>
+<p class="text-[10px] text-outline truncate">Active Session</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-background overflow-hidden">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex justify-between items-center px-comfortable-padding w-full h-toolbar-height sticky top-0 z-50 bg-surface border-b border-outline-variant shrink-0">
+<div class="flex items-center gap-8 flex-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface shrink-0">AI Usage Dashboard</span>
+<div class="relative w-64 group">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded px-8 py-1 font-label-md text-label-md focus:outline-none focus:border-primary transition-colors" placeholder="Search tasks..." type="text"/>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">Projects</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">Tools</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-outline">
+<button class="p-1 hover:text-primary transition-colors active:opacity-80"><span class="material-symbols-outlined">qr_code_2</span></button>
+<button class="p-1 hover:text-primary transition-colors active:opacity-80 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-1 hover:text-primary transition-colors active:opacity-80"><span class="material-symbols-outlined">account_circle</span></button>
+</div>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<button class="px-3 py-1 bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded border border-outline-variant hover:bg-secondary-container/80 transition-colors active:opacity-80">
+                    Add Task
+                </button>
+</div>
+</header>
+<!-- View Controls & Toolbar -->
+<div class="h-toolbar-height bg-surface-container border-b border-outline-variant flex items-center px-comfortable-padding justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded p-0.5">
+<button class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-xs text-label-xs">Compact</button>
+<button class="px-2 py-0.5 rounded text-on-surface-variant font-label-xs text-label-xs hover:bg-surface-container-highest">Comfortable</button>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<button class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">view_column</span>
+                    Columns
+                </button>
+<button class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                    Filter
+                </button>
+</div>
+<div class="text-on-surface-variant font-label-xs text-label-xs">
+                Showing 5 of 124 tasks
+            </div>
+</div>
+<!-- Split Pane Layout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Main Data Table Container -->
+<div class="flex-1 overflow-auto relative">
+<table class="w-full border-collapse min-w-[1200px]">
+<thead class="sticky top-0 z-30 bg-surface-container-high shadow-sm">
+<tr class="text-left">
+<th class="frozen-column bg-surface-container-high px-3 py-2 border-b border-r border-outline-variant font-label-xs text-label-xs text-outline uppercase">Task Name</th>
+<th class="px-3 py-2 border-b border-outline-variant font-label-xs text-label-xs text-outline uppercase">Project Path</th>
+<th class="frozen-column-2 bg-surface-container-high px-3 py-2 border-b border-r border-outline-variant font-label-xs text-label-xs text-outline uppercase">Status</th>
+<th class="px-3 py-2 border-b border-outline-variant font-label-xs text-label-xs text-outline uppercase">AI Tool</th>
+<th class="px-3 py-2 border-b border-outline-variant font-label-xs text-label-xs text-outline uppercase">Model</th>
+<th class="px-3 py-2 border-b border-outline-variant font-label-xs text-label-xs text-outline uppercase">Speed</th>
+<th class="px-3 py-2 border-b border-outline-variant font-label-xs text-label-xs text-outline uppercase text-right">Effort</th>
+<th class="px-3 py-2 border-b border-outline-variant font-label-xs text-label-xs text-outline uppercase">Elapsed Time</th>
+<th class="px-3 py-2 border-b border-outline-variant font-label-xs text-label-xs text-outline uppercase">Outcome</th>
+<th class="px-3 py-2 border-b border-outline-variant font-label-xs text-label-xs text-outline uppercase text-center">PR</th>
+<th class="px-3 py-2 border-b border-outline-variant font-label-xs text-label-xs text-outline uppercase text-right">Cost (Est.)</th>
+</tr>
+</thead>
+<tbody class="bg-surface font-mono-sm text-mono-sm">
+<!-- Selected Row: MusicDB Reorganization -->
+<tr class="table-row-hover transition-colors bg-secondary-container/10">
+<td class="frozen-column bg-surface-container-low px-3 py-1.5 border-b border-r border-outline-variant text-primary font-bold">MusicDB reorganization</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-on-surface-variant">/src/services/db/music</td>
+<td class="frozen-column-2 bg-surface-container-low px-3 py-1.5 border-b border-r border-outline-variant">
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container text-[10px] font-bold uppercase">Processing</span>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">Cursor Composer</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-outline">Claude 3.5 Sonnet</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[80%]"></div>
+</div>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-right">8/10</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">00:14:22</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-outline italic">Pending...</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-center">
+<span class="material-symbols-outlined text-[18px] text-outline opacity-50">link_off</span>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-right">$0.42</td>
+</tr>
+<!-- Task 2 -->
+<tr class="table-row-hover transition-colors">
+<td class="frozen-column px-3 py-1.5 border-b border-r border-outline-variant text-on-surface">Refactor Auth Service</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-on-surface-variant">/src/auth/v2</td>
+<td class="frozen-column-2 px-3 py-1.5 border-b border-r border-outline-variant">
+<span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase">Success</span>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">GitHub Copilot</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-outline">GPT-4o</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[40%]"></div>
+</div>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-right">4/10</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">00:02:10</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-secondary">Cleaned JWT logic</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-center">
+<span class="material-symbols-outlined text-[18px] text-primary cursor-pointer">fork_right</span>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-right">$0.08</td>
+</tr>
+<!-- Task 3 -->
+<tr class="table-row-hover transition-colors">
+<td class="frozen-column px-3 py-1.5 border-b border-r border-outline-variant text-on-surface">Update Schema</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-on-surface-variant">/db/migrations</td>
+<td class="frozen-column-2 px-3 py-1.5 border-b border-r border-outline-variant">
+<span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container text-[10px] font-bold uppercase">Failed</span>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">Aider</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-outline">o1-preview</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error w-[20%]"></div>
+</div>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-right">9/10</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">00:08:45</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-error">Syntax Error line 42</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-center">
+<span class="material-symbols-outlined text-[18px] text-outline opacity-50">link_off</span>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-right">$1.12</td>
+</tr>
+<!-- Task 4 -->
+<tr class="table-row-hover transition-colors">
+<td class="frozen-column px-3 py-1.5 border-b border-r border-outline-variant text-on-surface">Generate Documentation</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-on-surface-variant">/docs/api</td>
+<td class="frozen-column-2 px-3 py-1.5 border-b border-r border-outline-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-outline text-[10px] font-bold uppercase">Queued</span>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">Mintlify AI</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-outline">Claude 3 Haiku</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[0%]"></div>
+</div>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-right">2/10</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">--:--:--</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-outline italic">Waiting...</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-center">
+<span class="material-symbols-outlined text-[18px] text-outline opacity-50">link_off</span>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-right">$0.00</td>
+</tr>
+<!-- Task 5 -->
+<tr class="table-row-hover transition-colors">
+<td class="frozen-column px-3 py-1.5 border-b border-r border-outline-variant text-on-surface">Prune Docker Volumes</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-on-surface-variant">/infra/scripts</td>
+<td class="frozen-column-2 px-3 py-1.5 border-b border-r border-outline-variant">
+<span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase">Success</span>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">Local Shell Agent</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-outline">Llama 3.1 70B</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[95%]"></div>
+</div>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-right">1/10</td>
+<td class="px-3 py-1.5 border-b border-outline-variant">00:00:12</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-secondary">Freed 4.2GB</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-center">
+<span class="material-symbols-outlined text-[18px] text-primary cursor-pointer">fork_right</span>
+</td>
+<td class="px-3 py-1.5 border-b border-outline-variant text-right">$0.00</td>
+</tr>
+</tbody>
+</table>
+<!-- Row Fillers -->
+<div class="h-full bg-surface-container-lowest/30 pointer-events-none"></div>
+</div>
+<!-- Task Detail Side Panel -->
+<div class="w-[400px] bg-surface-container border-l border-outline-variant flex flex-col shrink-0" id="detail-panel">
+<!-- Panel Header -->
+<div class="p-comfortable-padding border-b border-outline-variant flex justify-between items-center bg-surface-container-high">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">assignment</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Task Detail</h2>
+</div>
+<button class="text-outline hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="flex-1 overflow-y-auto p-comfortable-padding space-y-6">
+<!-- Basic Info -->
+<div>
+<h3 class="font-label-xs text-label-xs text-outline uppercase mb-2">Selected Task</h3>
+<p class="font-headline-sm text-headline-sm text-primary mb-1">MusicDB reorganization</p>
+<p class="font-mono-sm text-mono-sm text-outline">ID: 8842-XF-2024</p>
+</div>
+<!-- Timeline Controls -->
+<div class="p-3 bg-surface border border-outline-variant rounded">
+<h3 class="font-label-xs text-label-xs text-outline uppercase mb-3">Live Timeline</h3>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono-sm text-[20px] font-bold text-tertiary">00:14:22</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">pause</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-error-container/20 flex items-center justify-center text-error hover:bg-error-container/40 transition-colors">
+<span class="material-symbols-outlined text-[18px]">stop</span>
+</button>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-3/4 animate-pulse"></div>
+</div>
+</div>
+<!-- AI Configuration -->
+<div>
+<h3 class="font-label-xs text-label-xs text-outline uppercase mb-3">AI Configuration</h3>
+<div class="space-y-2">
+<div class="flex justify-between items-center py-1.5 border-b border-outline-variant/30">
+<span class="text-body-sm text-on-surface-variant">Primary Model</span>
+<span class="font-mono-sm text-mono-sm text-primary">Claude-3.5-Sonnet</span>
+</div>
+<div class="flex justify-between items-center py-1.5 border-b border-outline-variant/30">
+<span class="text-body-sm text-on-surface-variant">Temperature</span>
+<span class="font-mono-sm text-mono-sm text-on-surface">0.4 (Strict)</span>
+</div>
+<div class="flex justify-between items-center py-1.5 border-b border-outline-variant/30">
+<span class="text-body-sm text-on-surface-variant">Context Window</span>
+<span class="font-mono-sm text-mono-sm text-on-surface">128k Tokens</span>
+</div>
+<div class="flex justify-between items-center py-1.5 border-b border-outline-variant/30">
+<span class="text-body-sm text-on-surface-variant">Agentic Loop</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-container/20 text-primary text-[10px] font-bold">ENABLED</span>
+</div>
+</div>
+</div>
+<!-- Delegation Reasoning -->
+<div>
+<h3 class="font-label-xs text-label-xs text-outline uppercase mb-2">Delegation Logic</h3>
+<div class="p-3 bg-surface-container-low border-l-2 border-primary italic text-body-sm text-on-surface-variant leading-relaxed">
+                            "Large-scale refactoring of legacy SQL schemas identified. Task complexity (8/10) exceeds standard automation threshold. Assigned to Sonnet for superior reasoning on relational normalization."
+                        </div>
+</div>
+<!-- Results & Assets -->
+<div>
+<h3 class="font-label-xs text-label-xs text-outline uppercase mb-3">Linked Assets</h3>
+<div class="grid grid-cols-2 gap-2">
+<a class="p-2 border border-outline-variant rounded flex items-center gap-2 hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-tertiary">description</span>
+<span class="font-label-md text-label-md">Proposed.sql</span>
+</a>
+<a class="p-2 border border-outline-variant rounded flex items-center gap-2 hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary">terminal</span>
+<span class="font-label-md text-label-md">Migration_Log</span>
+</a>
+<a class="p-2 border border-outline-variant rounded flex items-center gap-2 hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-outline">difference</span>
+<span class="font-label-md text-label-md">Visual Diff</span>
+</a>
+</div>
+</div>
+<!-- Usage Stats -->
+<div class="pt-4 border-t border-outline-variant">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-xs text-label-xs text-outline uppercase">Input Tokens</p>
+<p class="font-mono-sm text-mono-sm text-on-surface">12,482</p>
+</div>
+<div class="text-right">
+<p class="font-label-xs text-label-xs text-outline uppercase">Cost So Far</p>
+<p class="font-mono-sm text-[16px] font-bold text-primary">$0.422</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="p-comfortable-padding border-t border-outline-variant bg-surface-container-high">
+<button class="w-full py-2 bg-primary text-on-primary font-bold rounded flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">sync</span>
+                        Force Sync State
+                    </button>
+</div>
+</div>
+</div>
+<!-- System Footer Stats -->
+<footer class="h-8 bg-surface-container-lowest border-t border-outline-variant px-comfortable-padding flex items-center justify-between font-label-xs text-[10px] text-outline uppercase tracking-wider">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Engine: Online
+                </div>
+<div>Worker-A: Idle</div>
+<div>Worker-B: 84% Load</div>
+</div>
+<div class="flex items-center gap-4">
+<span>Latency: 24ms</span>
+<span>Uptime: 99.98%</span>
+</div>
+</footer>
+</main>
+<!-- Visual Polish: Micro-interaction Script -->
+<script>
+        // Simple row selection toggle
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                document.querySelectorAll('tbody tr').forEach(r => r.classList.remove('bg-secondary-container/10'));
+                row.classList.add('bg-secondary-container/10');
+                
+                // Update Panel with task name (visual demo)
+                const taskName = row.cells[0].innerText;
+                document.querySelector('#detail-panel h2').nextElementSibling.innerText = ""; // clear
+                document.querySelector('#detail-panel p.font-headline-sm').innerText = taskName;
+            });
+        });
+
+        // Column Hover Enhancement
+        document.querySelectorAll('th').forEach((th, i) => {
+            th.addEventListener('mouseenter', () => {
+                document.querySelectorAll(`td:nth-child(${i + 1})`).forEach(td => {
+                    td.classList.add('bg-surface-variant/20');
+                });
+            });
+            th.addEventListener('mouseleave', () => {
+                document.querySelectorAll(`td:nth-child(${i + 1})`).forEach(td => {
+                    td.classList.remove('bg-surface-variant/20');
+                });
+            });
+        });
+    </script>
+</body></html>

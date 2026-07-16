@@ -1,0 +1,5 @@
+# Project-specific defaults. Model and speed intentionally inherit the user's
+# current Codex settings so this repo does not pin a stale model/service tier.
+model_reasoning_effort = "medium"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"

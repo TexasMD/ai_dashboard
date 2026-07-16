@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CSV Import Preview - Resource Control</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            font-size: 18px;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #424754; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8c909f; }
+        
+        /* Precision alignment for the data table */
+        .data-table-cell {
+            padding: 4px 12px;
+            border-right: 1px solid #424754;
+            border-bottom: 1px solid #424754;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#461f00",
+                        "secondary": "#b7c8e1",
+                        "error-container": "#93000a",
+                        "primary": "#adc6ff",
+                        "inverse-primary": "#005ac2",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "surface-tint": "#adc6ff",
+                        "surface-container-low": "#131b2e",
+                        "outline": "#8c909f",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#2d3449",
+                        "secondary-container": "#3a4a5f",
+                        "surface-container-lowest": "#060e20",
+                        "on-primary-container": "#00285d",
+                        "primary-container": "#4d8eff",
+                        "on-secondary-container": "#a9bad3",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary-fixed": "#311400",
+                        "on-primary-fixed-variant": "#004395",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "tertiary": "#ffb786",
+                        "surface": "#0b1326",
+                        "on-background": "#dae2fd",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary-fixed": "#ffdcc6",
+                        "tertiary-container": "#df7412",
+                        "surface-container": "#171f33",
+                        "surface-container-high": "#222a3d",
+                        "surface-bright": "#31394d",
+                        "surface-container-highest": "#2d3449",
+                        "on-primary": "#002e6a",
+                        "on-tertiary": "#502400",
+                        "surface-dim": "#0b1326",
+                        "on-surface-variant": "#c2c6d6",
+                        "background": "#0b1326",
+                        "on-surface": "#dae2fd",
+                        "on-primary-fixed": "#001a42",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-secondary": "#213145",
+                        "inverse-on-surface": "#283044",
+                        "on-secondary-fixed": "#0b1c30",
+                        "primary-fixed": "#d8e2ff",
+                        "outline-variant": "#424754",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "toolbar-height": "40px",
+                        "compact-padding": "4px 8px",
+                        "sidebar-width": "240px",
+                        "gutter": "1px",
+                        "comfortable-padding": "8px 12px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "mono-sm": ["JetBrains Mono"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "display-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "mono-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "label-xs": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Shared Component JSON Mapping) -->
+<aside class="h-screen w-sidebar-width fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant flex flex-col py-4 z-50">
+<div class="px-4 mb-8">
+<h1 class="font-display-sm text-display-sm font-bold text-primary">AI Manager</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Power User</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-label-md">Overview</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">assignment</span>
+<span class="font-label-md">Tasks</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">assessment</span>
+<span class="font-label-md">Reports</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">lightbulb</span>
+<span class="font-label-md">Recommendations</span>
+</a>
+<a class="flex items-center px-4 py-2 text-primary font-bold border-l-2 border-primary bg-secondary-container/10 active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-4 pt-4 border-t border-outline-variant">
+<button class="w-full py-2 mb-4 bg-primary text-on-primary font-label-md rounded hover:bg-primary-container transition-colors">Upgrade Plan</button>
+<a class="flex items-center py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+<span class="font-label-md">Help</span>
+</a>
+<a class="flex items-center py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">contact_support</span>
+<span class="font-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component JSON Mapping) -->
+<header class="h-toolbar-height fixed top-0 right-0 left-[240px] bg-surface dark:bg-surface border-b border-outline-variant flex items-center justify-between px-comfortable-padding z-40">
+<div class="flex items-center space-x-4">
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">Resource Control</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<nav class="flex space-x-4 text-label-xs font-label-xs">
+<span class="text-on-surface-variant">Settings</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface-variant">Data</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary">CSV Import</span>
+</nav>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-xs font-label-xs active:scale-95" href="#">Models</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-xs font-label-xs active:scale-95" href="#">Usage</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-xs font-label-xs active:scale-95" href="#">Cost</a>
+</div>
+<div class="flex items-center space-x-3 border-l border-outline-variant pl-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">account_circle</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[240px] mt-[40px] mb-[64px] min-h-[calc(100vh-104px)] p-6 bg-background">
+<!-- Header -->
+<header class="mb-6">
+<h2 class="font-display-sm text-display-sm text-on-surface font-bold">CSV Import Preview</h2>
+<p class="font-body-md text-on-surface-variant">Review and map your data before importing into the local SQLite database.</p>
+</header>
+<!-- File Info Bar -->
+<section class="flex items-center space-x-8 px-4 py-3 bg-surface-container-high border border-outline-variant mb-6 rounded-lg">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary mr-2">description</span>
+<div>
+<p class="text-label-xs text-outline">FILENAME</p>
+<p class="font-mono-sm text-on-surface">tasks_export_2023.csv</p>
+</div>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div>
+<p class="text-label-xs text-outline">FILE SIZE</p>
+<p class="font-mono-sm text-on-surface">124 KB</p>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div>
+<p class="text-label-xs text-outline">TOTAL RECORDS</p>
+<p class="font-mono-sm text-on-surface">512</p>
+</div>
+<div class="ml-auto flex space-x-2">
+<button class="px-3 py-1 bg-surface-variant text-on-surface-variant text-label-xs font-bold rounded border border-outline-variant hover:bg-surface-container-highest">Change File</button>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column: Settings & Mapping -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Import Settings -->
+<div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+<div class="px-4 py-2 bg-surface-container-high border-b border-outline-variant">
+<h3 class="text-label-xs font-bold uppercase tracking-wider text-outline">Import Settings</h3>
+</div>
+<div class="p-4 space-y-4">
+<div class="flex items-center justify-between">
+<label class="font-body-sm text-on-surface">Has Header Row</label>
+<button class="relative inline-flex h-5 w-9 items-center rounded-full bg-primary">
+<span class="inline-block h-3 w-3 translate-x-5 transform rounded-full bg-on-primary transition"></span>
+</button>
+</div>
+<div class="space-y-1">
+<label class="text-label-xs text-outline">Delimiter</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm rounded px-3 py-2 focus:border-primary focus:ring-0">
+<option>Comma (,)</option>
+<option>Semicolon (;)</option>
+<option>Tab (\t)</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-label-xs text-outline">Duplicate Handling</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm rounded px-3 py-2 focus:border-primary focus:ring-0">
+<option>Skip duplicates</option>
+<option>Update existing</option>
+<option>Keep both (Append)</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Field Mapping -->
+<div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+<div class="px-4 py-2 bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+<h3 class="text-label-xs font-bold uppercase tracking-wider text-outline">Field Mapping</h3>
+<span class="text-label-xs text-primary font-bold">8/8 Mapped</span>
+</div>
+<div class="max-h-[500px] overflow-y-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest">
+<th class="px-4 py-2 text-label-xs text-outline border-b border-outline-variant">CSV COLUMN</th>
+<th class="px-4 py-2 text-label-xs text-outline border-b border-outline-variant">APP FIELD</th>
+</tr>
+</thead>
+<tbody class="font-body-sm">
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest">
+<td class="px-4 py-2 text-on-surface">task_id</td>
+<td class="px-4 py-2">
+<select class="w-full bg-transparent border-0 text-primary font-bold p-0 text-body-sm focus:ring-0">
+<option>Task Name</option>
+</select>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest">
+<td class="px-4 py-2 text-on-surface">project_ref</td>
+<td class="px-4 py-2">
+<select class="w-full bg-transparent border-0 text-primary font-bold p-0 text-body-sm focus:ring-0">
+<option>Project Path</option>
+</select>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest">
+<td class="px-4 py-2 text-on-surface">service_provider</td>
+<td class="px-4 py-2">
+<select class="w-full bg-transparent border-0 text-primary font-bold p-0 text-body-sm focus:ring-0">
+<option>AI Tool</option>
+</select>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest">
+<td class="px-4 py-2 text-on-surface">engine_ver</td>
+<td class="px-4 py-2">
+<select class="w-full bg-transparent border-0 text-primary font-bold p-0 text-body-sm focus:ring-0">
+<option>Model</option>
+</select>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest">
+<td class="px-4 py-2 text-on-surface">ts_start</td>
+<td class="px-4 py-2">
+<select class="w-full bg-transparent border-0 text-primary font-bold p-0 text-body-sm focus:ring-0">
+<option>Start Time</option>
+</select>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest">
+<td class="px-4 py-2 text-on-surface">ts_end</td>
+<td class="px-4 py-2">
+<select class="w-full bg-transparent border-0 text-primary font-bold p-0 text-body-sm focus:ring-0">
+<option>End Time</option>
+</select>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest">
+<td class="px-4 py-2 text-on-surface">status_code</td>
+<td class="px-4 py-2">
+<select class="w-full bg-transparent border-0 text-primary font-bold p-0 text-body-sm focus:ring-0">
+<option>Outcome</option>
+</select>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest">
+<td class="px-4 py-2 text-on-surface">usage_units</td>
+<td class="px-4 py-2">
+<select class="w-full bg-transparent border-0 text-primary font-bold p-0 text-body-sm focus:ring-0">
+<option>Token Count</option>
+</select>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: Data Preview -->
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+<div class="px-4 py-2 bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+<h3 class="text-label-xs font-bold uppercase tracking-wider text-outline">Data Preview (First 10 Rows)</h3>
+<div class="flex items-center space-x-4">
+<span class="flex items-center text-label-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary-container mr-2"></span> Mapped
+                            </span>
+<span class="flex items-center text-label-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-surface-variant border border-outline-variant mr-2"></span> Unmapped
+                            </span>
+</div>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead class="bg-surface-container-lowest sticky top-0">
+<tr>
+<th class="data-table-cell w-10 text-center text-label-xs text-outline">#</th>
+<th class="data-table-cell text-label-xs text-primary font-bold bg-primary/5">TASK NAME</th>
+<th class="data-table-cell text-label-xs text-primary font-bold bg-primary/5">PROJECT</th>
+<th class="data-table-cell text-label-xs text-primary font-bold bg-primary/5">AI TOOL</th>
+<th class="data-table-cell text-label-xs text-primary font-bold bg-primary/5">MODEL</th>
+<th class="data-table-cell text-label-xs text-on-surface-variant italic">RAW_META</th>
+<th class="data-table-cell w-12 text-center text-label-xs text-outline">VLD</th>
+</tr>
+</thead>
+<tbody class="font-mono-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="data-table-cell text-center text-outline">1</td>
+<td class="data-table-cell text-on-surface">ProcessLogs_A</td>
+<td class="data-table-cell text-on-surface">/usr/local/bin</td>
+<td class="data-table-cell text-on-surface">OpenAI</td>
+<td class="data-table-cell text-on-surface text-right">gpt-4</td>
+<td class="data-table-cell text-outline">{"retry":true}</td>
+<td class="data-table-cell text-center"><span class="material-symbols-outlined text-green-500" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span></td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="data-table-cell text-center text-outline">2</td>
+<td class="data-table-cell text-on-surface">DataGen_Vector</td>
+<td class="data-table-cell text-on-surface">/opt/dev/data</td>
+<td class="data-table-cell text-on-surface">Anthropic</td>
+<td class="data-table-cell text-on-surface text-right">claude-3</td>
+<td class="data-table-cell text-outline">{}</td>
+<td class="data-table-cell text-center"><span class="material-symbols-outlined text-green-500" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span></td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="data-table-cell text-center text-outline">3</td>
+<td class="data-table-cell text-on-surface text-error">NULL_TASK</td>
+<td class="data-table-cell text-on-surface">/tmp/scratch</td>
+<td class="data-table-cell text-on-surface">Llama3</td>
+<td class="data-table-cell text-on-surface text-right">70b-inst</td>
+<td class="data-table-cell text-outline">{"env":"prod"}</td>
+<td class="data-table-cell text-center"><span class="material-symbols-outlined text-tertiary" style="font-size: 14px; font-variation-settings: 'FILL' 1;">warning</span></td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="data-table-cell text-center text-outline">4</td>
+<td class="data-table-cell text-on-surface">EmbeddingJob</td>
+<td class="data-table-cell text-on-surface">/mnt/storage</td>
+<td class="data-table-cell text-on-surface">Cohere</td>
+<td class="data-table-cell text-on-surface text-right">embed-v3</td>
+<td class="data-table-cell text-outline">{"batch":50}</td>
+<td class="data-table-cell text-center"><span class="material-symbols-outlined text-green-500" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span></td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="data-table-cell text-center text-outline">5</td>
+<td class="data-table-cell text-on-surface">Translation_ES</td>
+<td class="data-table-cell text-on-surface">/apps/local</td>
+<td class="data-table-cell text-on-surface">Google</td>
+<td class="data-table-cell text-on-surface text-right">gemini-pro</td>
+<td class="data-table-cell text-outline">null</td>
+<td class="data-table-cell text-center"><span class="material-symbols-outlined text-green-500" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span></td>
+</tr>
+<!-- Repeat similar for more rows -->
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="data-table-cell text-center text-outline">6</td>
+<td class="data-table-cell text-on-surface">SummaryService</td>
+<td class="data-table-cell text-on-surface">/root/agent</td>
+<td class="data-table-cell text-on-surface">OpenAI</td>
+<td class="data-table-cell text-on-surface text-right">gpt-3.5</td>
+<td class="data-table-cell text-outline">{"v":2}</td>
+<td class="data-table-cell text-center"><span class="material-symbols-outlined text-green-500" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span></td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="data-table-cell text-center text-outline">7</td>
+<td class="data-table-cell text-on-surface">Sentiment_Analyze</td>
+<td class="data-table-cell text-on-surface">/home/user</td>
+<td class="data-table-cell text-on-surface">HuggingFace</td>
+<td class="data-table-cell text-on-surface text-right">bert-base</td>
+<td class="data-table-cell text-outline">{"mode":"bulk"}</td>
+<td class="data-table-cell text-center"><span class="material-symbols-outlined text-green-500" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span></td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="data-table-cell text-center text-outline">8</td>
+<td class="data-table-cell text-on-surface">CodeReview_PR</td>
+<td class="data-table-cell text-on-surface">/git/repo_main</td>
+<td class="data-table-cell text-on-surface">Anthropic</td>
+<td class="data-table-cell text-on-surface text-right">claude-opus</td>
+<td class="data-table-cell text-outline">{"id":9012}</td>
+<td class="data-table-cell text-center"><span class="material-symbols-outlined text-green-500" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span></td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="data-table-cell text-center text-outline">9</td>
+<td class="data-table-cell text-on-surface">ImageDesc_Task</td>
+<td class="data-table-cell text-on-surface">/media/bucket</td>
+<td class="data-table-cell text-on-surface">OpenAI</td>
+<td class="data-table-cell text-on-surface text-right">gpt-4-vis</td>
+<td class="data-table-cell text-outline">{"res":"1k"}</td>
+<td class="data-table-cell text-center"><span class="material-symbols-outlined text-green-500" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span></td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="data-table-cell text-center text-outline">10</td>
+<td class="data-table-cell text-on-surface">SearchRe-rank</td>
+<td class="data-table-cell text-on-surface">/sys/index</td>
+<td class="data-table-cell text-on-surface">Mistral</td>
+<td class="data-table-cell text-on-surface text-right">mistral-7b</td>
+<td class="data-table-cell text-outline">{}</td>
+<td class="data-table-cell text-center"><span class="material-symbols-outlined text-green-500" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-4 py-2 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<span class="text-label-xs text-outline italic">Numerical data right-aligned where applicable. Formatting snapped to 4px grid.</span>
+<div class="flex items-center space-x-2">
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">chevron_left</span></button>
+<span class="text-label-xs text-on-surface">Page 1 of 52</span>
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Action Bar -->
+<footer class="fixed bottom-0 right-0 left-[240px] h-[64px] bg-surface-container-low border-t border-outline-variant flex items-center justify-between px-6 z-40">
+<button class="px-4 py-2 text-on-surface-variant font-bold hover:bg-surface-container-highest rounded transition-colors active:scale-95">Cancel</button>
+<div class="flex items-center space-x-3">
+<button class="px-4 py-2 text-on-surface-variant border border-outline-variant font-bold hover:bg-surface-container-highest rounded transition-colors active:scale-95">Back to Settings</button>
+<button class="px-6 py-2 bg-primary text-on-primary font-bold rounded shadow-lg hover:shadow-primary/20 hover:brightness-110 transition-all active:scale-95">Confirm &amp; Import 512 Records</button>
+</div>
+</footer>
+<script>
+        // Micro-interaction for row highlighting
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.classList.add('bg-surface-container-highest');
+            });
+            row.addEventListener('mouseleave', () => {
+                row.classList.remove('bg-surface-container-highest');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --sidebar-width: 240px;
+            --toolbar-height: 40px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1326;
+            color: #dae2fd;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            font-size: 18px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #131b2e;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #424754;
+            border-radius: 2px;
+        }
+        .pane-border {
+            border: 1px solid #424754;
+        }
+        /* Specific alignment for the "Rational Precision" system */
+        .grid-snapping {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(4px, 1fr));
+            grid-template-rows: repeat(auto-fill, minmax(4px, 1fr));
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#060e20",
+                      "error": "#ffb4ab",
+                      "surface-dim": "#0b1326",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "inverse-primary": "#005ac2",
+                      "on-tertiary-fixed-variant": "#723600",
+                      "on-secondary-container": "#a9bad3",
+                      "secondary-container": "#3a4a5f",
+                      "inverse-surface": "#dae2fd",
+                      "on-primary-container": "#00285d",
+                      "error-container": "#93000a",
+                      "tertiary-fixed-dim": "#ffb786",
+                      "on-background": "#dae2fd",
+                      "secondary": "#b7c8e1",
+                      "on-secondary-fixed": "#0b1c30",
+                      "surface-container": "#171f33",
+                      "inverse-on-surface": "#283044",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-tertiary-fixed": "#311400",
+                      "surface-variant": "#2d3449",
+                      "primary": "#adc6ff",
+                      "tertiary-container": "#df7412",
+                      "surface-tint": "#adc6ff",
+                      "primary-container": "#4d8eff",
+                      "tertiary": "#ffb786",
+                      "surface-container-high": "#222a3d",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-low": "#131b2e",
+                      "outline": "#8c909f",
+                      "surface-container-highest": "#2d3449",
+                      "background": "#0b1326",
+                      "secondary-fixed": "#d3e4fe",
+                      "primary-fixed": "#d8e2ff",
+                      "on-surface-variant": "#c2c6d6",
+                      "on-surface": "#dae2fd",
+                      "on-tertiary-container": "#461f00",
+                      "on-secondary": "#213145",
+                      "surface": "#0b1326",
+                      "on-tertiary": "#502400",
+                      "on-primary-fixed": "#001a42",
+                      "tertiary-fixed": "#ffdcc6",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-error": "#690005",
+                      "outline-variant": "#424754",
+                      "on-primary": "#002e6a",
+                      "surface-bright": "#31394d",
+                      "on-primary-fixed-variant": "#004395"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "gutter": "1px",
+                      "compact-padding": "4px 8px",
+                      "comfortable-padding": "8px 12px",
+                      "toolbar-height": "40px",
+                      "sidebar-width": "240px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "label-xs": ["Inter"],
+                      "display-sm": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "mono-sm": ["JetBrains Mono"],
+                      "headline-sm": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "label-xs": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "headline-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface select-none">
+<!-- SideNavBar -->
+<aside class="h-screen w-[var(--sidebar-width)] fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col py-4 z-50">
+<div class="px-comfortable-padding mb-6">
+<h1 class="font-display-sm text-display-sm font-bold text-primary tracking-tight">AI Manager</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Power User</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active: Overview -->
+<a class="flex items-center px-comfortable-padding py-2 text-primary font-bold border-l-2 border-primary bg-secondary-container/10 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center px-comfortable-padding py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<a class="flex items-center px-comfortable-padding py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center px-comfortable-padding py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">lightbulb</span>
+<span class="font-label-md text-label-md">Recommendations</span>
+</a>
+<a class="flex items-center px-comfortable-padding py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-comfortable-padding space-y-4">
+<button class="w-full py-2 bg-primary text-on-primary font-label-md text-label-md rounded shadow-sm hover:brightness-110 active:scale-95 transition-all">
+                Upgrade Plan
+            </button>
+<div class="pt-4 border-t border-outline-variant">
+<a class="flex items-center py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+<a class="flex items-center py-2 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="h-[var(--toolbar-height)] fixed top-0 right-0 left-[var(--sidebar-width)] bg-surface border-b border-outline-variant flex items-center justify-between px-comfortable-padding z-40">
+<div class="flex items-center gap-6 h-full">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Resource Control</span>
+<div class="h-6 w-px bg-outline-variant"></div>
+<nav class="flex h-full items-center gap-4">
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-primary transition-colors h-full flex items-center px-2" href="#">Models</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-primary transition-colors h-full flex items-center px-2" href="#">Usage</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-primary transition-colors h-full flex items-center px-2" href="#">Cost</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3 py-1 flex items-center gap-2 font-label-xs text-label-xs border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors rounded active:scale-95">
+<span class="material-symbols-outlined text-[14px]">filter_list</span>
+                Filter
+            </button>
+<button class="px-3 py-1 bg-primary-container text-on-primary-container font-label-xs text-label-xs rounded hover:brightness-110 active:scale-95 transition-all">
+                Add Task
+            </button>
+<div class="flex gap-2 ml-2">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors material-symbols-outlined">notifications</button>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors material-symbols-outlined">account_circle</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="fixed inset-0 top-[var(--toolbar-height)] left-[var(--sidebar-width)] overflow-hidden bg-background">
+<!-- Split Pane Layout -->
+<div class="flex h-full w-full">
+<!-- Center Canvas: Empty State Hero -->
+<div class="flex-1 flex flex-col items-center justify-center p-12 overflow-y-auto custom-scrollbar">
+<div class="max-w-3xl w-full">
+<!-- Hero Section -->
+<div class="text-center mb-12">
+<div class="relative w-24 h-24 mx-auto mb-8 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-xl animate-pulse"></div>
+<div class="relative w-full h-full border border-primary/20 rounded-lg flex items-center justify-center bg-surface-container-high overflow-hidden">
+
+<span class="material-symbols-outlined text-[48px] text-primary" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+</div>
+<h2 class="font-display-sm text-display-sm font-extrabold text-on-surface tracking-tight mb-2">Welcome to AI Manager</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mx-auto">
+                            The centralized operational hub for monitoring, auditing, and optimizing your organization's generative AI resources. No projects detected in current workspace.
+                        </p>
+</div>
+<!-- Bento Actions -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter bg-outline-variant border border-outline-variant mb-12">
+<!-- Main Action Card -->
+<div class="md:col-span-2 bg-surface-container-lowest p-6 hover:bg-surface-container transition-all group cursor-pointer relative overflow-hidden" onclick="window.location.reload()">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary mb-4 text-[24px]">add_circle</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-2">Create Your First Project</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Initialize a new container to begin tracking API token consumption, model response times, and per-user cost allocation.</p>
+<div class="flex items-center text-primary font-label-md text-label-md group-hover:gap-2 transition-all">
+                                    Get Started <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+<div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-primary/5 rounded-full blur-3xl transition-opacity opacity-0 group-hover:opacity-100"></div>
+</div>
+<!-- Secondary Actions Column -->
+<div class="flex flex-col gap-gutter">
+<div class="bg-surface-container-low p-5 hover:bg-surface-container-high transition-all cursor-pointer border-l md:border-l-0 border-outline-variant" onclick="console.log('import')">
+<span class="material-symbols-outlined text-secondary mb-2">upload_file</span>
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Import from CSV</h4>
+<p class="font-body-sm text-label-xs text-on-surface-variant opacity-70">Bulk upload existing logs.</p>
+</div>
+<div class="bg-surface-container-low p-5 hover:bg-surface-container-high transition-all cursor-pointer border-l md:border-l-0 border-outline-variant" onclick="console.log('db')">
+<span class="material-symbols-outlined text-secondary mb-2">database</span>
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Connect Local Database</h4>
+<p class="font-body-sm text-label-xs text-on-surface-variant opacity-70">Sync with SQLite or PostgreSQL.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Detail Panel: Quick Start Checklist -->
+<div class="w-[320px] bg-surface-container border-l border-outline-variant flex flex-col">
+<div class="p-comfortable-padding border-b border-outline-variant bg-surface-container-high">
+<h3 class="font-label-xs text-label-xs font-bold text-on-surface-variant uppercase tracking-widest">Configuration Checklist</h3>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<div class="p-6 space-y-8">
+<!-- Step 1 -->
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-6 h-6 rounded border border-primary/40 flex items-center justify-center font-mono-sm text-mono-sm text-primary">01</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface mb-1">Set up local SQLite path</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                                    Configure your storage backend to persist project data. Navigate to <code class="bg-surface-container-highest px-1 rounded text-primary">Settings &gt; Storage</code>.
+                                </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-6 h-6 rounded border border-outline-variant flex items-center justify-center font-mono-sm text-mono-sm text-on-surface-variant">02</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface mb-1">Connect your first model</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                                    Add credentials for GPT-4o, Claude 3.5, or local Ollama endpoints to enable real-time monitoring.
+                                </p>
+<div class="mt-3 flex gap-2">
+<div class="bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded text-[10px] font-mono-sm">GPT-4o</div>
+<div class="bg-surface-container-lowest border border-outline-variant px-2 py-1 rounded text-[10px] font-mono-sm">Claude</div>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-6 h-6 rounded border border-outline-variant flex items-center justify-center font-mono-sm text-mono-sm text-on-surface-variant">03</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface mb-1">Log your first task</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                                    Run a test prompt through the AI Manager proxy to see your telemetry dashboard come to life.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Meta Info -->
+<div class="p-6 border-t border-outline-variant bg-surface-container-low">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-xs text-label-xs text-on-surface-variant">System Status</span>
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(255,183,134,0.4)]"></div>
+<span class="font-mono-sm text-mono-sm text-tertiary">Operational</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-xs text-label-xs text-on-surface-variant">
+<span>API Core</span>
+<span class="text-on-surface">v2.4.1-stable</span>
+</div>
+<div class="flex justify-between font-label-xs text-label-xs text-on-surface-variant">
+<span>Database</span>
+<span class="text-on-surface">Disconnected</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction overlay / Decoration -->
+<div class="fixed bottom-4 right-[336px] bg-surface-container-highest border border-outline-variant px-3 py-1 rounded-full pointer-events-none opacity-50 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">comment</span>
+<span class="font-mono-sm text-[10px] uppercase tracking-tighter">CMD + K to Quick Search</span>
+</div>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+        });
+
+        // Atmospheric mouse effect for hero section
+        const hero = document.querySelector('main');
+        hero.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            // Subtle lighting effect could be added here if needed
+        });
+    </script>
+</body></html>

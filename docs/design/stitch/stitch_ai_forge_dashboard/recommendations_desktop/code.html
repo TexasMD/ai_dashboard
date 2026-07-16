@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Console - Resource Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 18px;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #424754;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c909f;
+        }
+        .pane-border {
+            border-color: #424754; /* outline-variant */
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container": "#171f33",
+                        "surface-bright": "#31394d",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-container-low": "#131b2e",
+                        "primary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-secondary": "#213145",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-tertiary-container": "#461f00",
+                        "primary": "#adc6ff",
+                        "on-surface": "#dae2fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "primary-fixed": "#d8e2ff",
+                        "secondary-container": "#3a4a5f",
+                        "on-background": "#dae2fd",
+                        "on-primary": "#002e6a",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#00285d",
+                        "outline": "#8c909f",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#005ac2",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#adc6ff",
+                        "background": "#0b1326",
+                        "surface-dim": "#0b1326",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "surface-container-highest": "#2d3449",
+                        "on-tertiary": "#502400",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-primary-fixed": "#001a42",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-fixed": "#d3e4fe",
+                        "secondary": "#b7c8e1",
+                        "on-secondary-container": "#a9bad3",
+                        "tertiary-container": "#df7412",
+                        "surface-container-high": "#222a3d",
+                        "tertiary": "#ffb786",
+                        "surface": "#0b1326",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "primary-container": "#4d8eff",
+                        "outline-variant": "#424754",
+                        "surface-container-lowest": "#060e20",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#311400"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "240px",
+                        "compact-padding": "4px 8px",
+                        "comfortable-padding": "8px 12px",
+                        "gutter": "1px",
+                        "toolbar-height": "40px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "mono-sm": ["JetBrains Mono"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "display-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-xs": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-sm selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col w-sidebar-width border-r border-outline-variant bg-surface-container z-50">
+<div class="px-comfortable-padding py-6">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">AI Console</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">v2.4.0-stable</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Tab: Dashboard (closest match for overall control center) -->
+<a class="flex items-center gap-3 px-comfortable-padding py-2 transition-colors duration-150 ease-in-out text-primary border-l-2 border-primary bg-secondary-container/10" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-comfortable-padding py-2 transition-colors duration-150 ease-in-out text-on-surface-variant hover:bg-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined" data-icon="model_training">model_training</span>
+<span class="font-label-md text-label-md">Models</span>
+</a>
+<a class="flex items-center gap-3 px-comfortable-padding py-2 transition-colors duration-150 ease-in-out text-on-surface-variant hover:bg-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="font-label-md text-label-md">Usage Logs</span>
+</a>
+<a class="flex items-center gap-3 px-comfortable-padding py-2 transition-colors duration-150 ease-in-out text-on-surface-variant hover:bg-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Billing</span>
+</a>
+<a class="flex items-center gap-3 px-comfortable-padding py-2 transition-colors duration-150 ease-in-out text-on-surface-variant hover:bg-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="p-comfortable-padding border-t border-outline-variant space-y-4">
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg font-label-md text-label-md font-bold transition-all hover:bg-primary-fixed-dim">
+                New API Key
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 py-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md">Documentation</span>
+</a>
+<a class="flex items-center gap-3 py-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<div class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional developer profile avatar, minimalist circular frame, soft studio lighting, high-tech aesthetic with subtle blue and grey tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVz25UqXlSwOe0LTs_3A-hPKiAQfewmul-Mzm54yi0X-DZbSgavWrmG0sfSKGUGikHfEmELaH7S6GT_qbOBxEg2th_hxxDvwtr1tSvSYZGPQC8_-feCRRYJDLRmlzU9sYZZA8Ijh_RPmKeAWq1J48E0hGqZfX5uluplyeZkFIe4a7Bj5XfvvVp9EIRAd52H3_2aULBPrC2Qi7ocazha8H6aqEA_b_MICfVCFrYUuisDeTOmgPwMQDipVBghkeqCyM0wt8wm9Kw5q78"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold truncate">Developer Profile</p>
+<p class="text-[10px] text-on-surface-variant truncate">Enterprise Tier</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width flex-1 min-h-screen flex flex-col">
+<!-- TopNavBar Shell -->
+<header class="flex items-center justify-between px-comfortable-padding h-toolbar-height w-full border-b border-outline-variant bg-surface-dim z-40 sticky top-0">
+<div class="flex items-center gap-6">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Resource Manager</span>
+<div class="flex items-center gap-2 bg-surface-container px-2 py-1 border border-outline-variant rounded">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm p-0 w-48 placeholder:text-on-surface-variant/50" placeholder="Search resources..." type="text"/>
+</div>
+</div>
+<nav class="flex items-center gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-all duration-200 font-body-sm text-body-sm" href="#">Overview</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-200 font-body-sm text-body-sm" href="#">Compute</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-200 font-body-sm text-body-sm" href="#">Storage</a>
+<div class="w-px h-4 bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-on-surface" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-on-surface" data-icon="cloud_done">cloud_done</button>
+<button class="bg-primary-container text-on-primary-container px-3 py-1 rounded font-label-md text-label-md font-bold hover:brightness-110 transition-all">Deploy</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-on-surface" data-icon="account_circle">account_circle</button>
+</div>
+</nav>
+</header>
+<!-- Recommendations Dashboard Canvas -->
+<div class="p-6 space-y-8 flex-1 bg-background overflow-auto">
+<!-- Page Header Area -->
+<div class="flex items-end justify-between border-b border-outline-variant pb-4">
+<div>
+<h2 class="font-display-sm text-display-sm text-on-surface">Usage Recommendations</h2>
+<p class="text-on-surface-variant font-body-md mt-1">Algorithmic optimizations based on the last 24h of system telemetry.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-variant transition-colors rounded">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+<span class="font-label-md text-label-md">Filter</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-variant transition-colors rounded">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+<span class="font-label-md text-label-md">Sync Data</span>
+</button>
+</div>
+</div>
+<!-- Performance Optimization Section -->
+<section class="space-y-4">
+<div class="flex items-center gap-2 border-l-4 border-primary pl-3">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Performance Optimization</h3>
+<span class="bg-primary/20 text-primary text-[10px] px-1.5 py-0.5 font-bold rounded uppercase tracking-widest">3 Active</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter bg-outline-variant border border-outline-variant">
+<!-- Card 1 -->
+<div class="bg-surface-container-low p-comfortable-padding group hover:bg-surface-variant transition-colors flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" data-icon="speed">speed</span>
+<div class="text-right">
+<span class="font-mono-sm text-mono-sm text-primary">85% Confidence</span>
+<div class="w-24 h-1 bg-surface-bright mt-1">
+<div class="bg-primary h-full" style="width: 85%"></div>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface group-hover:text-primary transition-colors">Use High Speed with Medium Effort for scaffolding/architecture</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Low-complexity structural tasks benefit from reduced reasoning overhead while maintaining high output throughput.</p>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-between border-t border-outline-variant/30 pt-3">
+<div class="flex gap-1">
+<button class="px-3 py-1 bg-primary text-on-primary font-label-xs text-label-xs rounded-sm hover:brightness-110">Accept</button>
+<button class="px-3 py-1 text-on-surface-variant hover:text-on-surface font-label-xs text-label-xs">Dismiss</button>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="edit_note">edit_note</button>
+</div>
+</div>
+<!-- Card 2 (Ambiguous Requirements Example) -->
+<div class="bg-surface-container-low p-comfortable-padding group hover:bg-surface-variant transition-colors flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-tertiary" data-icon="lightbulb">lightbulb</span>
+<div class="text-right">
+<span class="font-mono-sm text-mono-sm text-tertiary">92% Confidence</span>
+<div class="w-24 h-1 bg-surface-bright mt-1">
+<div class="bg-tertiary h-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface group-hover:text-tertiary transition-colors">Increase Effort for Ambiguous Requirements</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Verification is difficult when goals aren't well-defined. Higher reasoning tokens reduce hallucination risks.</p>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-between border-t border-outline-variant/30 pt-3">
+<div class="flex gap-1">
+<button class="px-3 py-1 bg-primary text-on-primary font-label-xs text-label-xs rounded-sm hover:brightness-110">Accept</button>
+<button class="px-3 py-1 text-on-surface-variant hover:text-on-surface font-label-xs text-label-xs">Dismiss</button>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="edit_note">edit_note</button>
+</div>
+</div>
+<!-- Card 3 (Uncertain Estimates) -->
+<div class="bg-surface-container-low p-comfortable-padding group hover:bg-surface-variant transition-colors flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="query_stats">query_stats</span>
+<div class="text-right">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">Low Confidence</span>
+<div class="w-24 h-1 bg-surface-bright mt-1">
+<div class="bg-on-surface-variant h-full" style="width: 42%"></div>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface group-hover:text-primary transition-colors">Record actual usage when estimate is too uncertain</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Predictive modeling failed for current workload. Manual recording required for baseline calibration.</p>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-between border-t border-outline-variant/30 pt-3">
+<div class="flex gap-1">
+<button class="px-3 py-1 bg-surface-bright text-on-surface font-label-xs text-label-xs rounded-sm hover:bg-primary hover:text-on-primary transition-colors">Record Decision</button>
+<button class="px-3 py-1 text-on-surface-variant hover:text-on-surface font-label-xs text-label-xs">Dismiss</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Delegation & Strategy Section -->
+<section class="space-y-4">
+<div class="flex items-center gap-2 border-l-4 border-secondary pl-3">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Delegation &amp; Strategy</h3>
+<span class="bg-secondary/20 text-secondary text-[10px] px-1.5 py-0.5 font-bold rounded uppercase tracking-widest">1 Recommendation</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant">
+<div class="flex items-center p-comfortable-padding group hover:bg-surface-variant/50 transition-colors gap-6">
+<div class="flex-shrink-0 w-10 h-10 bg-secondary/10 flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-secondary" data-icon="account_tree">account_tree</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Delegate independent work when a tool has unique access</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Isolated execution in secure environments prevents context contamination and improves security posture.</p>
+</div>
+<div class="flex-shrink-0 text-right pr-6 border-r border-outline-variant">
+<span class="font-mono-sm text-mono-sm text-secondary">High Confidence (94%)</span>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mt-0.5">Recommended Action: Delegate</p>
+</div>
+<div class="flex gap-2 pl-4">
+<button class="px-4 py-1.5 bg-primary text-on-primary font-label-xs text-label-xs rounded-sm font-bold">Accept</button>
+<button class="px-4 py-1.5 border border-outline-variant text-on-surface-variant font-label-xs text-label-xs hover:bg-surface-variant rounded-sm">Dismiss</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Context & Risk Management Section -->
+<section class="space-y-4">
+<div class="flex items-center gap-2 border-l-4 border-error pl-3">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Context &amp; Risk Management</h3>
+<span class="bg-error/20 text-error text-[10px] px-1.5 py-0.5 font-bold rounded uppercase tracking-widest">2 Urgent</span>
+</div>
+<div class="flex flex-col gap-gutter bg-outline-variant border border-outline-variant overflow-hidden">
+<!-- Recommendation Item: Split Task -->
+<div class="bg-surface-container-low p-comfortable-padding group hover:bg-surface-variant transition-colors flex items-start gap-4">
+<div class="mt-1">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="call_split">call_split</span>
+</div>
+<div class="flex-1 grid grid-cols-12 gap-4 items-center">
+<div class="col-span-12 lg:col-span-5">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Split task when context contains unrelated objectives or large logs</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Current prompt context contains overlapping domains. Segmentation will reduce token costs by 24%.</p>
+</div>
+<div class="col-span-6 lg:col-span-3">
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase block mb-1">Impact Analysis</span>
+<div class="flex items-center gap-2">
+<span class="text-secondary font-mono-sm">-12k Tokens</span>
+<span class="material-symbols-outlined text-secondary text-xs" data-icon="trending_down">trending_down</span>
+</div>
+</div>
+<div class="col-span-6 lg:col-span-4 flex justify-end gap-2">
+<button class="px-3 py-1 bg-surface-bright text-on-surface border border-outline-variant font-label-xs text-label-xs hover:bg-primary hover:text-on-primary transition-colors">Record Decision</button>
+<button class="px-3 py-1 bg-primary text-on-primary font-label-xs text-label-xs">Accept</button>
+<button class="p-1 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Recommendation Item: Risk Warning -->
+<div class="bg-surface-container-low p-comfortable-padding group hover:bg-surface-variant transition-colors flex items-start gap-4 border-l-2 border-error/50">
+<div class="mt-1">
+<span class="material-symbols-outlined text-error" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1 grid grid-cols-12 gap-4 items-center">
+<div class="col-span-12 lg:col-span-5">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Warn when token usage may be risky</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Project 'Apollo-Core' is approaching 85% of monthly hard limit. Intervention suggested to prevent API lockout.</p>
+</div>
+<div class="col-span-6 lg:col-span-3">
+<span class="font-label-xs text-label-xs text-error uppercase block mb-1">Critical Risk</span>
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-mono-sm">Usage Overflow In 4.2h</span>
+</div>
+</div>
+<div class="col-span-6 lg:col-span-4 flex justify-end gap-2">
+<button class="px-3 py-1 bg-error text-on-error font-label-xs text-label-xs font-bold rounded-sm">Set Auto-Stop</button>
+<button class="px-3 py-1 border border-outline-variant text-on-surface-variant font-label-xs text-label-xs hover:bg-surface-variant">Acknowledge</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Data Grid for Analytics (Demonstrating Density) -->
+<section class="space-y-3">
+<h3 class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-widest">Recent Decisions &amp; Impact</h3>
+<div class="bg-surface-container-low border border-outline-variant overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-variant/30 font-label-xs text-label-xs text-on-surface-variant border-b border-outline-variant">
+<tr>
+<th class="px-comfortable-padding py-2 font-semibold">Recommendation ID</th>
+<th class="px-comfortable-padding py-2 font-semibold">Action Taken</th>
+<th class="px-comfortable-padding py-2 font-semibold">Model Affinity</th>
+<th class="px-comfortable-padding py-2 font-semibold text-right">Cost Δ</th>
+<th class="px-comfortable-padding py-2 font-semibold text-right">Date</th>
+</tr>
+</thead>
+<tbody class="font-mono-sm text-mono-sm divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-variant/20 transition-colors">
+<td class="px-comfortable-padding py-2">REC-0984-A</td>
+<td class="px-comfortable-padding py-2 text-primary">ACCEPTED</td>
+<td class="px-comfortable-padding py-2">GPT-4o / Claude 3.5</td>
+<td class="px-comfortable-padding py-2 text-right text-secondary">-$4.22</td>
+<td class="px-comfortable-padding py-2 text-right text-on-surface-variant">2023-11-24</td>
+</tr>
+<tr class="hover:bg-surface-variant/20 transition-colors">
+<td class="px-comfortable-padding py-2">REC-1122-B</td>
+<td class="px-comfortable-padding py-2 text-error">DISMISSED</td>
+<td class="px-comfortable-padding py-2">Gemini 1.5 Pro</td>
+<td class="px-comfortable-padding py-2 text-right text-on-surface-variant">$0.00</td>
+<td class="px-comfortable-padding py-2 text-right text-on-surface-variant">2023-11-23</td>
+</tr>
+<tr class="hover:bg-surface-variant/20 transition-colors">
+<td class="px-comfortable-padding py-2">REC-4410-X</td>
+<td class="px-comfortable-padding py-2 text-on-surface">MANUAL</td>
+<td class="px-comfortable-padding py-2">Llama 3 (Self-Hosted)</td>
+<td class="px-comfortable-padding py-2 text-right text-secondary">-$12.01</td>
+<td class="px-comfortable-padding py-2 text-right text-on-surface-variant">2023-11-23</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- System Footer (Status Bar) -->
+<footer class="h-8 border-t border-outline-variant bg-surface-container-low px-comfortable-padding flex items-center justify-between text-[10px] text-on-surface-variant uppercase tracking-tighter">
+<div class="flex gap-4">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-secondary rounded-full animate-pulse"></span> Engine Active</span>
+<span>System Health: 99.8%</span>
+</div>
+<div class="flex gap-4">
+<span>Optimized Mode: ON</span>
+<span>Last Updated: 14:02:11 GMT</span>
+</div>
+</footer>
+</main>
+<!-- Contextual Micro-Interactions Script -->
+<script>
+        // Subtle hover effects for recommendation cards
+        document.querySelectorAll('.bg-surface-container-low').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = 'rgba(173, 198, 255, 0.4)'; // primary-variant
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = '';
+            });
+        });
+
+        // Simple feedback for action buttons
+        const primaryButtons = document.querySelectorAll('button.bg-primary');
+        primaryButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const originalText = this.innerText;
+                this.innerText = 'EXECUTING...';
+                this.classList.add('opacity-50');
+                setTimeout(() => {
+                    this.innerText = 'SUCCESS';
+                    this.classList.remove('bg-primary');
+                    this.classList.add('bg-secondary');
+                    setTimeout(() => {
+                        this.innerText = originalText;
+                        this.classList.remove('bg-secondary', 'opacity-50');
+                        this.classList.add('bg-primary');
+                    }, 1000);
+                }, 800);
+            });
+        });
+    </script>
+</body></html>

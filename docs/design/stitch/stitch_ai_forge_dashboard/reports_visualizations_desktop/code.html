@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports &amp; Visualizations | AI Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-surface": "#dae2fd",
+                        "secondary": "#b7c8e1",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdcc6",
+                        "tertiary-container": "#df7412",
+                        "surface-container-lowest": "#060e20",
+                        "inverse-on-surface": "#283044",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "surface-dim": "#0b1326",
+                        "on-primary-fixed": "#001a42",
+                        "on-background": "#dae2fd",
+                        "primary": "#adc6ff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-tertiary-container": "#461f00",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-primary-fixed-variant": "#004395",
+                        "outline-variant": "#424754",
+                        "on-primary-container": "#00285d",
+                        "error": "#ffb4ab",
+                        "surface-container": "#171f33",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "surface-bright": "#31394d",
+                        "inverse-primary": "#005ac2",
+                        "surface-tint": "#adc6ff",
+                        "surface-container-low": "#131b2e",
+                        "outline": "#8c909f",
+                        "surface": "#0b1326",
+                        "on-tertiary": "#502400",
+                        "background": "#0b1326",
+                        "surface-container-high": "#222a3d",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-variant": "#2d3449",
+                        "on-surface": "#dae2fd",
+                        "secondary-container": "#3a4a5f",
+                        "on-tertiary-fixed": "#311400",
+                        "tertiary": "#ffb786",
+                        "on-secondary": "#213145",
+                        "surface-container-highest": "#2d3449",
+                        "on-secondary-fixed": "#0b1c30",
+                        "primary-fixed-dim": "#adc6ff",
+                        "primary-container": "#4d8eff",
+                        "on-surface-variant": "#c2c6d6",
+                        "on-primary": "#002e6a",
+                        "on-secondary-container": "#a9bad3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "compact-padding": "4px 8px",
+                        "toolbar-height": "40px",
+                        "comfortable-padding": "8px 12px",
+                        "sidebar-width": "240px",
+                        "gutter": "1px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "mono-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-xs": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #0b1326; color: #dae2fd; font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-size: 18px; vertical-align: middle; }
+        .chart-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1px; background-color: #424754; border: 1px solid #424754; }
+        .chart-cell { background-color: #171f33; padding: 12px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b1326; }
+        ::-webkit-scrollbar-thumb { background: #424754; border-radius: 3px; }
+        .dot-matrix { background-image: radial-gradient(#424754 0.5px, transparent 0.5px); background-size: 8px 8px; }
+    </style>
+</head>
+<body class="flex overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col w-sidebar-width h-full border-r border-outline-variant bg-surface-container dark:bg-surface-container transition-colors duration-150 ease-in-out">
+<div class="p-comfortable-padding flex flex-col h-full">
+<div class="mb-8 px-2">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">AI Console</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">v2.4.0-stable</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">model_training</span> Models
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-primary border-l-2 border-primary bg-secondary-container/10 font-label-md text-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">history_edu</span> Usage Logs
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span> Billing
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+                </a>
+</nav>
+<div class="mt-auto space-y-1 border-t border-outline-variant pt-4">
+<button class="w-full text-left flex items-center gap-3 px-3 py-2 text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">menu_book</span> Documentation
+                </button>
+<button class="w-full text-left flex items-center gap-3 px-3 py-2 text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">help_outline</span> Support
+                </button>
+<button class="mt-4 w-full bg-primary text-on-primary py-2 font-label-md text-label-md font-bold rounded-lg transition-all hover:bg-primary/90">
+                    New API Key
+                </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width flex-1 flex flex-col min-h-screen bg-background">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex items-center justify-between px-comfortable-padding h-toolbar-height w-full border-b border-outline-variant bg-surface-dim dark:bg-surface-dim transition-all duration-200">
+<div class="flex items-center gap-8">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Resource Manager</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Overview</a>
+<a class="font-body-sm text-body-sm text-primary font-bold border-b-2 border-primary pb-1" href="#">Compute</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Storage</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-full pl-10 pr-4 py-1 text-body-sm font-body-sm focus:outline-none focus:border-primary w-64 h-8" placeholder="Search resources..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">cloud_done</span></button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-1 font-body-sm text-body-sm font-bold rounded-lg hover:bg-primary/90 transition-colors">Deploy</button>
+</div>
+</header>
+<!-- Filter Bar -->
+<section class="h-toolbar-height flex items-center justify-between px-comfortable-padding border-b border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+<div class="flex bg-surface-container-high rounded border border-outline-variant p-0.5">
+<button class="px-3 py-1 font-label-xs text-label-xs bg-surface-variant text-on-surface rounded-sm">Last 7d</button>
+<button class="px-3 py-1 font-label-xs text-label-xs text-on-surface-variant hover:text-on-surface transition-colors">30d</button>
+<button class="px-3 py-1 font-label-xs text-label-xs text-on-surface-variant hover:text-on-surface transition-colors">90d</button>
+<button class="px-3 py-1 font-label-xs text-label-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1 border-l border-outline-variant ml-1 pl-2">
+                        Custom <span class="material-symbols-outlined !text-[14px]">calendar_today</span>
+</button>
+</div>
+<div class="h-6 w-px bg-outline-variant mx-3"></div>
+<div class="flex items-center gap-2">
+<select class="bg-surface-container-low border border-outline-variant text-label-xs font-label-xs rounded px-2 py-1 outline-none text-on-surface-variant focus:border-primary">
+<option>All Projects</option>
+<option>Project Alpha</option>
+<option>Project Beta</option>
+</select>
+<select class="bg-surface-container-low border border-outline-variant text-label-xs font-label-xs rounded px-2 py-1 outline-none text-on-surface-variant focus:border-primary">
+<option>All Models</option>
+<option>GPT-4o</option>
+<option>Claude 3.5 Sonnet</option>
+<option>Llama 3</option>
+</select>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-secondary-container/20 text-primary border border-primary/30 px-3 py-1 rounded font-label-xs text-label-xs font-bold hover:bg-secondary-container/40 transition-colors">
+<span class="material-symbols-outlined !text-[16px]">download</span> Export Report
+            </button>
+</section>
+<!-- Reports Dashboard Grid -->
+<div class="flex-1 overflow-y-auto chart-grid dot-matrix">
+<!-- Widget 1: Time Distribution by Project -->
+<div class="chart-cell col-span-12 lg:col-span-8 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-label-xs text-label-xs uppercase text-on-surface-variant tracking-wider">Time Distribution by Project</h3>
+<span class="font-mono-sm text-mono-sm text-outline">TOTAL: 1,420 HRS</span>
+</div>
+<div class="flex-1 flex flex-col justify-center space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between font-label-md text-label-md text-on-surface">
+<span>Project Alpha</span>
+<span>640h (45%)</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 45%;"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-label-md text-label-md text-on-surface">
+<span>Project Beta</span>
+<span>420h (30%)</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary/70" style="width: 30%;"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-label-md text-label-md text-on-surface">
+<span>Internal R&amp;D</span>
+<span>360h (25%)</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary/40" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Widget 2: AI Tool Volume -->
+<div class="chart-cell col-span-12 lg:col-span-4 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-label-xs text-label-xs uppercase text-on-surface-variant tracking-wider">AI Tool Volume</h3>
+<span class="material-symbols-outlined text-outline">more_horiz</span>
+</div>
+<div class="flex-1 flex items-center gap-6">
+<div class="relative w-24 h-24">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-surface-variant" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="55, 100" stroke-width="3"></circle>
+<circle class="stroke-secondary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="25, 100" stroke-dashoffset="-55" stroke-width="3"></circle>
+<circle class="stroke-outline" cx="18" cy="18" fill="none" r="16" stroke-dasharray="20, 100" stroke-dashoffset="-80" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-mono-sm text-mono-sm font-bold text-on-surface">8.4k</span>
+<span class="text-[8px] text-outline uppercase">calls</span>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-label-md text-label-md text-on-surface">GPT-4o</span>
+<span class="ml-auto font-mono-sm text-mono-sm text-outline">55%</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-label-md text-label-md text-on-surface">Claude 3.5</span>
+<span class="ml-auto font-mono-sm text-mono-sm text-outline">25%</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="font-label-md text-label-md text-on-surface">Llama 3</span>
+<span class="ml-auto font-mono-sm text-mono-sm text-outline">20%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Widget 3: Delegation Frequency -->
+<div class="chart-cell col-span-12 md:col-span-6 flex flex-col h-64">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-label-xs text-label-xs uppercase text-on-surface-variant tracking-wider">Delegation Frequency</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-1"><div class="w-2 h-0.5 bg-primary"></div><span class="text-[10px] text-outline">Autonomous</span></div>
+<div class="flex items-center gap-1"><div class="w-2 h-0.5 bg-secondary"></div><span class="text-[10px] text-outline">Human-Assisted</span></div>
+</div>
+</div>
+<div class="flex-1 relative border-l border-b border-outline-variant/30 flex items-end px-2 pb-2">
+<!-- Fake Line Chart using SVG -->
+<svg class="absolute inset-0 w-full h-full p-4" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="stroke-primary" d="M 0 80 Q 25 50 50 70 T 100 40" fill="none" stroke-width="1.5"></path>
+<path class="stroke-secondary" d="M 0 90 Q 25 80 50 85 T 100 60" fill="none" stroke-width="1.5"></path>
+<!-- Grid lines -->
+<line class="stroke-outline-variant/20" stroke-width="0.5" x1="0" x2="100" y1="20" y2="20"></line>
+<line class="stroke-outline-variant/20" stroke-width="0.5" x1="0" x2="100" y1="40" y2="40"></line>
+<line class="stroke-outline-variant/20" stroke-width="0.5" x1="0" x2="100" y1="60" y2="60"></line>
+<line class="stroke-outline-variant/20" stroke-width="0.5" x1="0" x2="100" y1="80" y2="80"></line>
+</svg>
+<div class="w-full flex justify-between mt-auto pt-2 border-t border-outline-variant/30">
+<span class="text-[9px] text-outline font-mono-sm">MON</span>
+<span class="text-[9px] text-outline font-mono-sm">TUE</span>
+<span class="text-[9px] text-outline font-mono-sm">WED</span>
+<span class="text-[9px] text-outline font-mono-sm">THU</span>
+<span class="text-[9px] text-outline font-mono-sm">FRI</span>
+<span class="text-[9px] text-outline font-mono-sm">SAT</span>
+<span class="text-[9px] text-outline font-mono-sm">SUN</span>
+</div>
+</div>
+</div>
+<!-- Widget 4: Speed vs. Effort Correlation -->
+<div class="chart-cell col-span-12 md:col-span-6 flex flex-col h-64">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-label-xs text-label-xs uppercase text-on-surface-variant tracking-wider">Speed vs. Effort Correlation</h3>
+<span class="font-mono-sm text-mono-sm text-outline">n=2,450</span>
+</div>
+<div class="flex-1 relative border-l border-b border-outline-variant p-4 overflow-hidden">
+<!-- Scatter plot simulation -->
+<div class="absolute top-1/4 left-1/3 w-3 h-3 bg-primary/40 rounded-full border border-primary animate-pulse"></div>
+<div class="absolute top-1/2 left-2/3 w-2 h-2 bg-primary/60 rounded-full border border-primary"></div>
+<div class="absolute top-1/3 left-1/4 w-4 h-4 bg-primary/20 rounded-full border border-primary/50"></div>
+<div class="absolute top-2/3 left-1/2 w-3 h-3 bg-secondary/40 rounded-full border border-secondary"></div>
+<div class="absolute top-1/2 left-1/2 w-1.5 h-1.5 bg-primary rounded-full"></div>
+<div class="absolute bottom-1/4 right-1/4 w-5 h-5 bg-tertiary/20 rounded-full border border-tertiary/40"></div>
+<div class="absolute top-1/2 right-10 w-2.5 h-2.5 bg-primary/40 rounded-full border border-primary"></div>
+<!-- Axis Labels -->
+<div class="absolute -left-2 top-1/2 -rotate-90 text-[10px] text-outline font-label-xs uppercase">Manual Effort</div>
+<div class="absolute bottom-1 left-1/2 -translate-x-1/2 text-[10px] text-outline font-label-xs uppercase">Compute Speed</div>
+</div>
+</div>
+<!-- Widget 5: Estimated Cost Trend -->
+<div class="chart-cell col-span-12 md:col-span-8 flex flex-col h-64">
+<div class="flex items-center justify-between mb-4">
+<div class="flex flex-col">
+<h3 class="font-label-xs text-label-xs uppercase text-on-surface-variant tracking-wider">Estimated Cost Trend</h3>
+<span class="font-display-sm text-display-sm font-bold text-on-surface">$12,482.50</span>
+</div>
+<div class="text-right">
+<div class="text-error font-mono-sm text-mono-sm flex items-center gap-1 justify-end">
+<span class="material-symbols-outlined !text-[14px]">trending_up</span> +14.2%
+                        </div>
+<span class="text-[10px] text-outline uppercase font-label-xs">vs last period</span>
+</div>
+</div>
+<div class="flex-1 flex items-end gap-1 px-4">
+<!-- Daily bars -->
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-1/4 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-1/2 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-2/3 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-primary/60 rounded-t-sm h-3/4 hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-1/2 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-2/5 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-3/4 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-full hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-4/5 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-2/3 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-1/2 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-3/4 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-surface-variant/40 rounded-t-sm h-5/6 hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-primary rounded-t-sm h-2/3 hover:bg-primary/40 transition-colors"></div>
+</div>
+</div>
+<!-- Widget 6: Outcome Distribution -->
+<div class="chart-cell col-span-12 md:col-span-4 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-label-xs text-label-xs uppercase text-on-surface-variant tracking-wider">Outcome Distribution</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View Logs</button>
+</div>
+<div class="grid grid-cols-2 gap-3 h-full">
+<div class="bg-surface-container-high border border-outline-variant p-3 flex flex-col justify-center">
+<span class="text-[10px] text-outline uppercase font-label-xs">Success</span>
+<div class="flex items-end justify-between">
+<span class="font-mono-sm text-mono-sm font-bold text-on-surface">94.2%</span>
+<span class="material-symbols-outlined text-primary !text-[16px]">check_circle</span>
+</div>
+</div>
+<div class="bg-surface-container-high border border-outline-variant p-3 flex flex-col justify-center">
+<span class="text-[10px] text-outline uppercase font-label-xs">Failed</span>
+<div class="flex items-end justify-between">
+<span class="font-mono-sm text-mono-sm font-bold text-on-surface">3.1%</span>
+<span class="material-symbols-outlined text-error !text-[16px]">cancel</span>
+</div>
+</div>
+<div class="bg-surface-container-high border border-outline-variant p-3 flex flex-col justify-center">
+<span class="text-[10px] text-outline uppercase font-label-xs">Halted</span>
+<div class="flex items-end justify-between">
+<span class="font-mono-sm text-mono-sm font-bold text-on-surface">1.8%</span>
+<span class="material-symbols-outlined text-tertiary !text-[16px]">pause_circle</span>
+</div>
+</div>
+<div class="bg-surface-container-high border border-outline-variant p-3 flex flex-col justify-center">
+<span class="text-[10px] text-outline uppercase font-label-xs">Processing</span>
+<div class="flex items-end justify-between">
+<span class="font-mono-sm text-mono-sm font-bold text-on-surface">0.9%</span>
+<span class="material-symbols-outlined text-outline animate-spin !text-[16px]">sync</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Data Table (Secondary View) -->
+<div class="chart-cell col-span-12">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-label-xs text-label-xs uppercase text-on-surface-variant tracking-wider">Top 5 Resource Consumers</h3>
+<button class="p-1 hover:bg-surface-variant rounded transition-colors"><span class="material-symbols-outlined">filter_list</span></button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm border-collapse">
+<thead>
+<tr class="border-b border-outline-variant font-label-xs text-label-xs text-outline uppercase bg-surface-container-high">
+<th class="p-3">Model/Node</th>
+<th class="p-3">Compute Time</th>
+<th class="p-3 text-right">Tokens/Req</th>
+<th class="p-3 text-right">Est. Cost</th>
+<th class="p-3 text-center">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant hover:bg-surface-variant/30 transition-colors">
+<td class="p-3 font-mono-sm">GPT-4o-Large-Ctx</td>
+<td class="p-3">42h 12m</td>
+<td class="p-3 text-right font-mono-sm">2.4M</td>
+<td class="p-3 text-right font-mono-sm text-on-surface">$4,120.20</td>
+<td class="p-3 text-center"><span class="px-2 py-0.5 bg-primary/10 text-primary rounded-full text-[10px]">OPTIMAL</span></td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-variant/30 transition-colors">
+<td class="p-3 font-mono-sm">Claude-3.5-Sonnet</td>
+<td class="p-3">28h 45m</td>
+<td class="p-3 text-right font-mono-sm">1.8M</td>
+<td class="p-3 text-right font-mono-sm text-on-surface">$2,840.15</td>
+<td class="p-3 text-center"><span class="px-2 py-0.5 bg-primary/10 text-primary rounded-full text-[10px]">OPTIMAL</span></td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-variant/30 transition-colors">
+<td class="p-3 font-mono-sm">Nvidia-H100-Node-04</td>
+<td class="p-3">112h 05m</td>
+<td class="p-3 text-right font-mono-sm">--</td>
+<td class="p-3 text-right font-mono-sm text-on-surface">$1,450.00</td>
+<td class="p-3 text-center"><span class="px-2 py-0.5 bg-tertiary/10 text-tertiary rounded-full text-[10px]">PEAK LOAD</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Footer / Status Bar -->
+<footer class="h-8 bg-surface-container-low border-t border-outline-variant flex items-center justify-between px-comfortable-padding font-mono-sm text-[10px] text-outline">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> SYSTEM NOMINAL</div>
+<div>ID: US-EAST-1A</div>
+</div>
+<div class="flex items-center gap-4">
+<div>LAST SYNC: 14:22:01 UTC</div>
+<div class="flex items-center gap-1 hover:text-on-surface cursor-pointer transition-colors"><span class="material-symbols-outlined !text-[12px]">refresh</span> REFRESH</div>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction for widget hover state
+        document.querySelectorAll('.chart-cell').forEach(cell => {
+            cell.addEventListener('mouseenter', () => {
+                cell.style.borderColor = '#adc6ff';
+            });
+            cell.addEventListener('mouseleave', () => {
+                cell.style.borderColor = 'transparent';
+            });
+        });
+    </script>
+</body></html>

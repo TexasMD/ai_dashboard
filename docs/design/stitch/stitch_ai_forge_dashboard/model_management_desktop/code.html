@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Model Management | AI Resource Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#461f00",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-secondary-container": "#a9bad3",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "outline": "#8c909f",
+                        "primary-container": "#4d8eff",
+                        "surface-bright": "#31394d",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-surface-variant": "#c2c6d6",
+                        "on-error": "#690005",
+                        "tertiary-container": "#df7412",
+                        "inverse-primary": "#005ac2",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-container-high": "#222a3d",
+                        "secondary-container": "#3a4a5f",
+                        "primary-fixed": "#d8e2ff",
+                        "inverse-on-surface": "#283044",
+                        "primary": "#adc6ff",
+                        "surface-container": "#171f33",
+                        "secondary": "#b7c8e1",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-secondary": "#213145",
+                        "on-primary-container": "#00285d",
+                        "on-tertiary": "#502400",
+                        "primary-fixed-dim": "#adc6ff",
+                        "outline-variant": "#424754",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface": "#0b1326",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-background": "#dae2fd",
+                        "tertiary": "#ffb786",
+                        "surface-dim": "#0b1326",
+                        "inverse-surface": "#dae2fd",
+                        "background": "#0b1326",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary-fixed": "#311400",
+                        "surface-variant": "#2d3449",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-container-highest": "#2d3449",
+                        "surface-container-low": "#131b2e",
+                        "on-primary": "#002e6a",
+                        "surface-tint": "#adc6ff",
+                        "on-primary-fixed": "#001a42",
+                        "on-surface": "#dae2fd",
+                        "secondary-fixed": "#d3e4fe",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "1px",
+                        "compact-padding": "4px 8px",
+                        "toolbar-height": "40px",
+                        "sidebar-width": "240px",
+                        "unit": "4px",
+                        "comfortable-padding": "8px 12px"
+                    },
+                    "fontFamily": {
+                        "mono-sm": ["JetBrains Mono"],
+                        "label-xs": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "label-xs": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "display-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            font-size: 18px;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171f33;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #424754;
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #adc6ff;
+        }
+        .resizer-h {
+            cursor: col-resize;
+            width: 1px;
+            background-color: #424754;
+            transition: background-color 0.2s;
+        }
+        .resizer-h:hover {
+            background-color: #adc6ff;
+        }
+        .chart-bar {
+            transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="flex h-screen w-screen bg-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- Sidebar Navigation -->
+<aside class="flex flex-col h-full w-sidebar-width bg-surface border-r border-outline-variant shrink-0">
+<div class="p-comfortable-padding flex items-center gap-2 mb-4">
+<div class="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">AI Manager</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">Enterprise Tier</span>
+</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-sm group active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-primary border-l-2 border-primary bg-secondary-container/10 transition-colors rounded-sm group active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">model_training</span>
+<span class="font-label-md text-label-md">Models</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-sm group active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">history_edu</span>
+<span class="font-label-md text-label-md">Usage Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-sm group active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">payments</span>
+<span class="font-label-md text-label-md">Billing</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-sm group active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="p-comfortable-padding border-t border-outline-variant flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a software architect in a high-tech corporate office setting, lit by soft blue computer screens. The person is wearing a minimalist dark turtleneck, reflecting a focused and competent professional vibe for an AI management platform. The aesthetic is clean and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUNPSevGvTsi9XucX6JaITUYaa_BGM88TtwLlk3wcmsasPNxVGaibxoC4QvwqPcOW-07A3eNJOC18Xlyo_iVlKR9PE6oSJVNDgJSdVHmQSrRVlSNiYCGT2rwdWNQEPvRJNeLEBO8L_wa7VhgLGo2N3YzhluilCKRXUpLt8loKtoK_3j4Bq8ogHlftWby6En7mdKmaa_4zWrtfztN57h6B-3CLUpUSSolHkqP5dNFzW5uJH4j_G0nzqVMZ1AnPsXg5CWDQ-qHGOu33h"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md truncate">Admin User</span>
+<span class="text-[10px] text-on-surface-variant truncate">admin@enterprise.ai</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface-container-lowest">
+<!-- Top Toolbar -->
+<header class="h-toolbar-height w-full flex justify-between items-center px-comfortable-padding bg-surface-container border-b border-outline-variant shrink-0">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span>Settings</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Model Management</span>
+</div>
+<div class="hidden md:flex items-center bg-surface-container-low px-3 py-1 border border-outline-variant rounded-sm gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md font-label-md p-0 w-48 text-on-surface" placeholder="Search models..." type="text"/>
+<span class="text-[10px] bg-surface-container-highest px-1 rounded-sm text-on-surface-variant">⌘K</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-3 h-8 bg-primary text-on-primary-fixed-variant rounded-sm font-label-md text-label-md hover:bg-primary/90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Add Model
+                </button>
+<div class="w-px h-6 bg-outline-variant mx-1"></div>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-auto p-4 space-y-4">
+<!-- Performance Quotas & Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+<!-- Quotas -->
+<div class="lg:col-span-2 bg-surface-container-low border border-outline-variant rounded-sm p-4 flex flex-col gap-4">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">equalizer</span>
+                            Active Resource Quotas
+                        </span>
+<span class="text-mono-sm font-mono-sm text-primary">82% Overall Utilization</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+<!-- Quota Item 1 -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-xs font-label-xs uppercase text-on-surface-variant">
+<span>GPT-4o (Production)</span>
+<span>850k / 1M tokens</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 85%"></div>
+</div>
+</div>
+<!-- Quota Item 2 -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-xs font-label-xs uppercase text-on-surface-variant">
+<span>Claude 3.5 Sonnet</span>
+<span>240k / 500k tokens</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary" style="width: 48%"></div>
+</div>
+</div>
+<!-- Quota Item 3 -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-xs font-label-xs uppercase text-on-surface-variant">
+<span>Gemini 1.5 Pro</span>
+<span>1.2M / 2M tokens</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 60%"></div>
+</div>
+</div>
+<!-- Quota Item 4 -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-xs font-label-xs uppercase text-on-surface-variant">
+<span>Local Llama 3 (8B)</span>
+<span>Unlimited</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary/40" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Latency Chart -->
+<div class="bg-surface-container-low border border-outline-variant rounded-sm p-4 flex flex-col gap-3">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">speed</span>
+                            Avg. Latency (24h)
+                        </span>
+<button class="text-label-xs font-label-xs text-on-surface-variant hover:text-primary">DETAILS</button>
+</div>
+<div class="flex-1 flex items-end gap-1 px-1 py-2">
+<!-- Mock Bars -->
+<div class="flex-1 bg-primary/20 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 40%" title="00:00 - 340ms"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 35%" title="02:00 - 310ms"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 55%" title="04:00 - 480ms"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 45%" title="06:00 - 390ms"></div>
+<div class="flex-1 bg-primary/40 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 75%" title="08:00 - 640ms"></div>
+<div class="flex-1 bg-primary/60 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 95%" title="10:00 - 810ms"></div>
+<div class="flex-1 bg-primary/40 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 60%" title="12:00 - 520ms"></div>
+<div class="flex-1 bg-primary/30 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 40%" title="14:00 - 350ms"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 25%" title="16:00 - 210ms"></div>
+<div class="flex-1 bg-primary/30 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 50%" title="18:00 - 430ms"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 30%" title="20:00 - 270ms"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm chart-bar hover:bg-primary transition-colors cursor-help" style="height: 45%" title="22:00 - 385ms"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant font-mono-sm">
+<span>00:00</span>
+<span>12:00</span>
+<span>23:59</span>
+</div>
+</div>
+</div>
+<!-- Model Inventory Table -->
+<section class="bg-surface-container border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+<div class="p-3 border-b border-outline-variant bg-surface-container-high flex justify-between items-center">
+<h3 class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wider">Model Inventory</h3>
+<div class="flex gap-2">
+<button class="p-1 bg-surface-container-highest border border-outline-variant rounded-sm text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+</button>
+<button class="p-1 bg-surface-container-highest border border-outline-variant rounded-sm text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-4 py-2 text-label-xs font-label-xs text-on-surface-variant uppercase">Model Name</th>
+<th class="px-4 py-2 text-label-xs font-label-xs text-on-surface-variant uppercase">Provider</th>
+<th class="px-4 py-2 text-label-xs font-label-xs text-on-surface-variant uppercase">Status</th>
+<th class="px-4 py-2 text-label-xs font-label-xs text-on-surface-variant uppercase">Last Used</th>
+<th class="px-4 py-2 text-label-xs font-label-xs text-on-surface-variant uppercase text-right">Avg Latency</th>
+<th class="px-4 py-2 text-label-xs font-label-xs text-on-surface-variant uppercase text-right">Token Cost/1k</th>
+<th class="px-4 py-2 w-10"></th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm">
+<!-- Row 1 -->
+<tr class="border-b border-outline-variant hover:bg-[#2D3748] transition-colors group">
+<td class="px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[16px]">auto_awesome</span>
+<span class="font-semibold text-on-surface">GPT-4o</span>
+</div>
+</td>
+<td class="px-4 py-3 text-on-surface-variant">OpenAI</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+                                        RUNNING
+                                    </span>
+</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-on-surface-variant">2m ago</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-right text-on-surface">342ms</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-right text-on-surface">$0.015</td>
+<td class="px-4 py-3">
+<button class="p-1 opacity-0 group-hover:opacity-100 transition-opacity text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">settings</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-outline-variant hover:bg-[#2D3748] transition-colors group">
+<td class="px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[16px]">bolt</span>
+<span class="font-semibold text-on-surface">Claude 3.5 Sonnet</span>
+</div>
+</td>
+<td class="px-4 py-3 text-on-surface-variant">Anthropic</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+                                        RUNNING
+                                    </span>
+</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-on-surface-variant">14m ago</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-right text-on-surface">288ms</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-right text-on-surface">$0.012</td>
+<td class="px-4 py-3">
+<button class="p-1 opacity-0 group-hover:opacity-100 transition-opacity text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">settings</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-outline-variant hover:bg-[#2D3748] transition-colors group">
+<td class="px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">grain</span>
+<span class="font-semibold text-on-surface">Gemini 1.5 Pro</span>
+</div>
+</td>
+<td class="px-4 py-3 text-on-surface-variant">Google</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant text-[10px] font-bold">
+<span class="w-1.5 h-1.5 bg-on-surface-variant rounded-full"></span>
+                                        IDLE
+                                    </span>
+</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-on-surface-variant">1h ago</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-right text-on-surface">415ms</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-right text-on-surface">$0.008</td>
+<td class="px-4 py-3">
+<button class="p-1 opacity-0 group-hover:opacity-100 transition-opacity text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">settings</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b border-outline-variant hover:bg-[#2D3748] transition-colors group">
+<td class="px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">terminal</span>
+<span class="font-semibold text-on-surface">Llama 3 (8B) - Local</span>
+</div>
+</td>
+<td class="px-4 py-3 text-on-surface-variant">Ollama (Self-host)</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+                                        RUNNING
+                                    </span>
+</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-on-surface-variant">Now</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-right text-on-surface">45ms</td>
+<td class="px-4 py-3 text-mono-sm font-mono-sm text-right text-on-surface">$0.000</td>
+<td class="px-4 py-3">
+<button class="p-1 opacity-0 group-hover:opacity-100 transition-opacity text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">settings</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-2 bg-surface-container-low border-t border-outline-variant flex justify-end gap-1">
+<button class="px-2 py-1 text-[11px] text-on-surface-variant hover:bg-surface-container-highest rounded-sm">1</button>
+<button class="px-2 py-1 text-[11px] text-on-surface-variant hover:bg-surface-container-highest rounded-sm">2</button>
+<button class="px-2 py-1 text-[11px] text-on-surface-variant hover:bg-surface-container-highest rounded-sm">3</button>
+</div>
+</section>
+<!-- API Configuration Panel -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-low border border-outline-variant rounded-sm p-4 space-y-4">
+<div class="flex items-center gap-2 border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-primary">vpn_key</span>
+<h3 class="font-label-md text-label-md font-bold text-on-surface uppercase">Provider API Credentials</h3>
+</div>
+<div class="space-y-3">
+<div class="space-y-1">
+<label class="text-label-xs text-on-surface-variant uppercase">OpenAI API Key</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 bg-surface-container-lowest border-outline-variant text-mono-sm font-mono-sm p-2 h-8 focus:border-primary focus:ring-0 rounded-sm" readonly="" type="password" value="sk-........................482a"/>
+<button class="h-8 w-8 flex items-center justify-center bg-surface-container-highest border border-outline-variant rounded-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="h-8 w-8 flex items-center justify-center bg-surface-container-highest border border-outline-variant rounded-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-label-xs text-on-surface-variant uppercase">Anthropic Key</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 bg-surface-container-lowest border-outline-variant text-mono-sm font-mono-sm p-2 h-8 focus:border-primary focus:ring-0 rounded-sm" readonly="" type="password" value="ant-........................19b3"/>
+<button class="h-8 w-8 flex items-center justify-center bg-surface-container-highest border border-outline-variant rounded-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="h-8 w-8 flex items-center justify-center bg-surface-container-highest border border-outline-variant rounded-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-sm p-4 space-y-4">
+<div class="flex items-center gap-2 border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-primary">dns</span>
+<h3 class="font-label-md text-label-md font-bold text-on-surface uppercase">Endpoint Configuration</h3>
+</div>
+<div class="space-y-3">
+<div class="space-y-1">
+<label class="text-label-xs text-on-surface-variant uppercase">Local Base URL (Ollama)</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 bg-surface-container-lowest border-outline-variant text-mono-sm font-mono-sm p-2 h-8 focus:border-primary focus:ring-0 rounded-sm" type="text" value="http://localhost:11434"/>
+<button class="h-8 w-8 flex items-center justify-center bg-surface-container-highest border border-outline-variant rounded-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">link</span>
+</button>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-label-xs text-on-surface-variant uppercase">Custom Proxy Host</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 bg-surface-container-lowest border-outline-variant text-mono-sm font-mono-sm p-2 h-8 focus:border-primary focus:ring-0 rounded-sm" placeholder="https://api.proxy.example.com" type="text"/>
+<button class="h-8 w-8 flex items-center justify-center bg-surface-container-highest border border-outline-variant rounded-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">save</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Global Interactions Script -->
+<script>
+        // Micro-interaction for latency chart bars
+        document.querySelectorAll('.chart-bar').forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.classList.add('scale-y-105');
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.classList.remove('scale-y-105');
+            });
+        });
+
+        // Simple mask toggle logic
+        document.querySelectorAll('button:has(span:contains("visibility"))').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = btn.previousElementSibling;
+                const icon = btn.querySelector('span');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.innerText = 'visibility_off';
+                } else {
+                    input.type = 'password';
+                    icon.innerText = 'visibility';
+                }
+            });
+        });
+
+        // Initialize tooltips (mock)
+        console.log('Model Management UI initialized.');
+    </script>
+</body></html>

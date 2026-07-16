@@ -57,3 +57,12 @@ Start `UI-001A`, `DATA-001`, and `CSV-001` from the approved baseline on their
 recorded branches. Keep packaging, LAN access, API credentials,
 and interactive settings separate until the responsive report and `ARCH-001`
 decision are complete. Detailed contracts are in `docs/UI_IMPLEMENTATION_PLAN.md`.
+
+## Contributor bootstrap prompts
+
+- Antigravity: `docs/agent_prompts/ANTIGRAVITY_BOOTSTRAP.md`
+- Google Jules: `docs/agent_prompts/JULES_BOOTSTRAP.md`
+
+These prompts are self-contained onboarding messages for the current ready
+assignments. The assignment board remains authoritative if a prompt becomes
+stale.

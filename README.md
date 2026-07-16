@@ -84,6 +84,7 @@ py -m unittest discover -s .\tests -v
 - `AGENTS.md` — multi-agent working agreement and ownership rules
 - `docs\COORDINATION.md` — assignments, handoffs, and integration status
 - `docs\UI_IMPLEMENTATION_PLAN.md` — Stitch adaptation sequence and assignment contracts
+- `docs\agent_prompts\` — copy-paste onboarding prompts for Antigravity and Jules
 - `docs\design\stitch\` — exported Stitch screen/code references and design tokens
 - `data\ai_dashboard.db` — generated local database (not committed)
 - `dashboard.html` — generated local report (not committed)

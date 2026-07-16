@@ -1,107 +1,154 @@
 # Google Jules Bootstrap Prompt
 
-Copy the prompt below into Google Jules as one message.
+Copy everything between the horizontal rules into a new Jules task.
 
 ---
 
-You are an asynchronous implementation contributor for
-`TexasMD/ai_dashboard`.
+Work on the private GitHub repository `TexasMD/ai_dashboard` as a bounded
+implementation contributor. Codex is the technical lead and integration
+coordinator; do not change architecture or broaden scope without a Codex review.
 
-Repository: `https://github.com/TexasMD/ai_dashboard`
+## Repository state
 
-Approved baseline commit: `69577be75eb02875eee310f47d25715cc33494ea`
+- Repository: `https://github.com/TexasMD/ai_dashboard`
+- Base branch: `main`
+- Required starting commit:
+  `9ab6a4f96ee8761bf6863cfb78a3c75ce0deb9b4`
+- That commit merged PR #1, Antigravity's completed `UI-001A` responsive
+  standalone overview.
+- The app remains Python standard-library only, local-first, SQLite-backed, and
+  generates a self-contained offline HTML dashboard.
+- The imported Stitch concepts are design references, not production code.
 
-Codex is the technical lead and integration coordinator. The human project
-owner has final authority over product scope. Read these files before editing:
+If you cannot access this private repository or `origin/main` does not contain
+the required starting commit, stop and report the exact blocker. Do not work
+from the older initial baseline `69577be`.
+
+Before editing, read:
 
 1. `AGENTS.md`
 2. `docs/COORDINATION.md`
 3. `docs/UI_IMPLEMENTATION_PLAN.md`
 4. `docs/design/stitch/README.md`
+5. the current `render_dashboard()` implementation in `ai_dashboard.py`
+6. the current report tests in `tests/test_dashboard.py`
 
-Your only current assignment is `DATA-001`: implement the pure dashboard
-aggregation contract. `CSV-001` is reserved for a separate later branch and pull
-request; do not bundle it into this assignment.
+## Assignment
 
-Create branch `jules/dashboard-aggregates` from the approved baseline. Before
-editing, verify that `origin/main` contains the exact baseline commit. If it does
-not, stop and report that the baseline has not been pushed. Do not use a stale or
-unrelated base.
+Implement only `DATA-001`: a pure, tested aggregation contract that Codex can
+later integrate into the merged overview and that `UI-001B` can reuse for
+reports and recommendations.
 
-Files you own for this assignment:
+Create branch `jules/dashboard-aggregates` directly from the required
+`origin/main` commit. Confirm the base before editing:
+
+```bash
+git fetch origin
+git switch -c jules/dashboard-aggregates origin/main
+git merge-base --is-ancestor 9ab6a4f96ee8761bf6863cfb78a3c75ce0deb9b4 HEAD
+```
+
+The last command must succeed.
+
+Your owned files are exactly:
 
 - new `dashboard_aggregates.py`
 - new `tests/test_dashboard_aggregates.py`
 
-Do not edit `ai_dashboard.py`, `tests/test_dashboard.py`, the SQLite schema,
-README or coordination documents, imported Stitch files, or Antigravity-owned
-UI files. If integration will require a later edit to `ai_dashboard.py`, describe
-the required call boundary in the handoff; Codex will integrate it.
+Do not edit `ai_dashboard.py`, `tests/test_dashboard.py`, the database schema,
+README or coordination files, Stitch exports, generated HTML, or Antigravity's
+UI. `CSV-001` is a separate future assignment and must not be included here.
 
-Implement small, typed, documented pure functions over sequences of task-row
-mappings. They must not open SQLite connections, mutate input rows, write files,
-render HTML, read environment variables, or depend on third-party packages.
+## Required contract
 
-Provide deterministic helpers sufficient for the approved overview and later
-reports/recommendations, including:
+Implement a small, typed, documented public API over an iterable of read-only
+task rows. It must work with ordinary dictionaries and with the read access
+pattern of `sqlite3.Row`. It must not:
 
-- total, active, and completed task counts, where completion is determined by
-  blank/nonblank `end_time`, not free-text `outcome` guesses;
-- valid elapsed duration totals/counts using ISO timestamps, with malformed or
-  missing values handled without crashing;
-- delegated task count using nonblank `delegated_to`;
-- task counts grouped by `ai_tool` and by `project_path`;
-- optional grouping by model, speed, effort, and outcome when implemented as a
-  generic, well-tested primitive;
-- recent-task selection in descending numeric ID order;
-- explicit handling for blank grouping values using a documented stable label
-  or exclusion rule.
+- open or mutate a database;
+- mutate input rows;
+- read or write files;
+- render HTML;
+- inspect environment variables;
+- perform network access; or
+- use third-party packages.
 
-Keep the API narrow. Prefer reusable generic primitives plus a small summary
-object over many UI-specific functions. Numeric and ordering behavior must be
-documented and stable so Antigravity and Codex can render it without duplicating
-business rules.
+Prefer a narrow summary object plus reusable helpers instead of many
+UI-specific functions. At minimum, expose enough stable behavior for Codex to
+obtain:
 
-Do not calculate or estimate provider prices, token totals, request counts,
-latency, quotas, risk scores, model health, or any metric absent from the current
-task records. Do not change the database schema or infer completion from words
-such as `Completed` or `Done`.
+- total task count;
+- active count: blank `end_time`;
+- completed count: nonblank `end_time`, independent of free-text `outcome`;
+- delegated count: nonblank `delegated_to`;
+- total valid elapsed seconds and the count of rows contributing to it;
+- deterministic task counts grouped by `ai_tool` and `project_path`;
+- reusable grouping for model, speed, effort, or outcome if it keeps the API
+  smaller rather than larger; and
+- recent tasks in descending numeric `id` order with an explicit limit.
 
-Tests must cover at least:
+Rules that must be documented and tested:
+
+- Strip whitespace when deciding whether text is blank.
+- Use one stable label, such as `(Unspecified)`, for blank grouping keys.
+- Group ordering must be deterministic: count descending, then label using a
+  documented case-insensitive tie-breaker.
+- A nonblank but malformed `end_time` still counts as completed; it simply does
+  not contribute elapsed duration.
+- Elapsed duration contributes only when both timestamps parse and subtraction
+  is valid. Ignore negative or otherwise invalid durations rather than
+  fabricating a value.
+- Do not infer missing facts from `outcome`, task names, model names, or notes.
+- Do not calculate provider prices, tokens, requests, latency, quotas, risk,
+  model health, or any metric absent from the current rows.
+
+Inspect the merged overview's current aggregation logic before designing the
+API, but do not modify it. In the pull-request description, include a concise
+mapping from the new public API to the specific overview logic that Codex can
+replace during integration. Avoid duplicating UI formatting rules in the data
+module.
+
+## Tests
+
+Add focused standard-library `unittest` coverage for:
 
 - empty input;
-- a single active task;
-- mixed active/completed/delegated tasks;
-- blank tool/project/model/delegate values;
+- one active task;
+- mixed active, completed, and delegated tasks;
+- whitespace-only and missing values;
+- blank grouping labels;
+- deterministic group ordering and tie-breaking;
 - valid timezone-aware timestamps;
-- missing and malformed timestamps;
-- deterministic group ordering and recent-task ordering;
-- input mappings remain unchanged;
-- no assumptions about SQLite-specific row behavior beyond the mapping access
-  contract you document.
+- missing, malformed, incompatible, and negative timestamp ranges;
+- descending numeric recent-task ordering and limit behavior;
+- dictionary rows and `sqlite3.Row` rows; and
+- proof that input dictionaries remain unchanged.
 
-Run:
+Run both commands and record the exact results:
 
 ```powershell
 py -m unittest tests.test_dashboard_aggregates -v
 py -m unittest discover -s .\tests -v
 ```
 
-Make a small, reviewable commit and open a pull request. Do not merge it. Your
-handoff must include:
+## Delivery
 
-- assignment ID and branch;
-- public API and assumptions;
+Make one small, reviewable commit. Push the branch and open a draft pull request
+targeting `main`. Do not merge it and do not update the coordination board.
+
+The handoff and PR description must include:
+
+- assignment `DATA-001` and branch name;
 - files changed;
+- public API and every non-obvious rule;
 - exact test commands and results;
-- known limitations or risks;
-- commit and pull-request link;
-- the minimal integration call boundary Codex should use;
-- recommended next action.
+- the mapping to current overview aggregation logic;
+- known limitations or integration risks;
+- commit and draft pull-request link; and
+- recommended next action for Codex.
 
-Stop and ask Codex if the base commit is unavailable, existing repository code
-contradicts the contract, file ownership overlaps, or the work would require a
-schema change, report-renderer edit, third-party package, pricing assumption, or
-architectural decision.
+Stop and ask Codex before proceeding if the work would require a schema change,
+renderer edit, third-party dependency, pricing assumption, file-ownership
+overlap, or architectural decision.
 
 ---

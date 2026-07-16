@@ -30,7 +30,7 @@ This file is the durable source of truth for multi-agent work. Codex maintains i
 |---|---|---|---|---|---|---|
 | COORD-001 | Codex | Active | Current workspace | Establish coordination contract and integration baseline | `AGENTS.md`, `docs/COORDINATION.md`, `docs/UI_IMPLEMENTATION_PLAN.md` | Roles, source material, assignments, dependencies, and handoff rules are documented |
 | DESIGN-001 | Codex | Done | Current workspace | Import the complete Stitch export as read-only product reference | `docs/design/stitch/**` | Ten screen pairs and Rational Precision `DESIGN.md` are present and indexed |
-| UI-001A | Antigravity | Ready | `antigravity/ui-overview-report` | Responsive offline overview based on desktop/iPhone concepts | `ai_dashboard.py`, `tests/test_dashboard.py` | Truthful local metrics; no remote runtime assets; desktop and 390px layouts usable; tests pass |
+| UI-001A | Antigravity | Done | PR #1 / `985b28a` | Responsive offline overview based on desktop/iPhone concepts | `ai_dashboard.py`, `tests/test_dashboard.py` | Merged to `main` at `9ab6a4f`; truthful local metrics, offline assets, responsive layout, and tests accepted |
 | DATA-001 | Google Jules | Ready | `jules/dashboard-aggregates` | Pure aggregation helpers for overview, reports, and recommendations | `dashboard_aggregates.py`, `tests/test_dashboard_aggregates.py` | Deterministic tested aggregates; no schema or pricing assumptions |
 | CSV-001 | Google Jules | Ready | `jules/csv-preview-core` | Pure CSV preview, mapping, and validation without database mutation | `csv_preview.py`, `tests/test_csv_preview.py` | UTF-8-SIG and malformed inputs covered; `task_name` mapping required; tests pass |
 | UI-001B | Antigravity | Backlog | `antigravity/ui-reports-recommendations` | Reports and recommendations using accepted aggregation contract | Assigned after UI-001A boundary is known | Every value is traceable to local data; charts have text equivalents; tests pass |
@@ -53,8 +53,8 @@ Before Codex marks an assignment done:
 
 ## Next coordination decision
 
-Start `UI-001A`, `DATA-001`, and `CSV-001` from the approved baseline on their
-recorded branches. Keep packaging, LAN access, API credentials,
+Start `DATA-001` from current `origin/main` using the refreshed Jules prompt.
+Keep `CSV-001` ready as a separate later branch. Keep packaging, LAN access, API credentials,
 and interactive settings separate until the responsive report and `ARCH-001`
 decision are complete. Detailed contracts are in `docs/UI_IMPLEMENTATION_PLAN.md`.
 

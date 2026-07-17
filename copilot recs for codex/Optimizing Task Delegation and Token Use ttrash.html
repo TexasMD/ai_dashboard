@@ -1,0 +1,5798 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)https://copilot.microsoft.com/shares/wtq3qJbU2XPt9ikij3TjQ -->
+<html>
+ <head>
+  <title>
+   Optimizing Task Delegation and Token Use
+  </title>
+ </head>
+ <body>
+  <nav>
+   <img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/>
+   <h2>
+    Copilot
+   </h2>
+   <a href="https://copilot.microsoft.com/discover">
+    Discover
+   </a>
+   <a href="https://copilot.microsoft.com/shopping">
+    Shopping
+   </a>
+   <a href="https://copilot.microsoft.com/imagine">
+    Imagine
+   </a>
+   <a href="https://copilot.microsoft.com/labs">
+    Experiments
+   </a>
+   <h2>
+    Our conversations together
+   </h2>
+   <p>
+    Bob's Burgers Starter Episodes for Families
+   </p>
+   <p>
+    Optimizing Task Delegation and Token Use
+   </p>
+   <p>
+    Witty RSVP for Whiskey Tasting
+   </p>
+   <p>
+    Hisense 55U7N TV Mount Options
+   </p>
+   <p>
+    Schedule Dog Spay Appointment in Todoist
+   </p>
+   <p>
+    Stale Patches in Coding
+   </p>
+   <p>
+    Low-Cost Dog Spay in Austin
+   </p>
+   <p>
+    Discount Airlines from Texas to New England
+   </p>
+   <p>
+    How to Make Apple Crumble
+   </p>
+   <p>
+    Downloading and Exporting iMessage History
+   </p>
+   <p>
+    Cloud Storage UI Comparison
+   </p>
+   <p>
+    Smart Toilets with Maximum Features
+   </p>
+   <p>
+    Fixing Text Encoding Issues with Python
+   </p>
+   <p>
+    Pun Ideas for Sacral MRI
+   </p>
+   <p>
+    Bitcoin ATM Incident Inquiry
+   </p>
+   <p>
+    Song Metadata Sources Comparison
+   </p>
+   <p>
+    Audiobook Recommendations
+   </p>
+   <p>
+    Best Music Theory Audiobooks
+   </p>
+   <p>
+    Setting Up Location on Child’s Chromebook
+   </p>
+   <p>
+    TypingClub Lessons in 45 Minutes
+   </p>
+  </nav>
+  <main>
+   <h5>
+    You said
+   </h5>
+   Review the following prompt and suggest improvements and adjustments/additions: I am using tokens too quickly. I need to be more conservative, when possible and when project quality will not be affected. At each proposed step: 1) when feasible, I want to move tasks to Google Jules or Gemini or Antigravity or Copilot; 2) if delegating tasks makes sense, clearly inform me what service/entity should perform the task and explain why and prepare a comprehensive handoff prompt for that service/entity with instructions to communicate with all collaborators regarding their understanding of the task, intended approach/activities, status updates regarding progress or lack of progress, outcomes of activities, and suggested next steps; 3) state which model, effort, and speed your next steps should be run at to use tokens wisely and conservatively. Make these 3 directives permanent going forward.
+   <h6>
+    Copilot said
+   </h6>
+   <p>
+    <strong>
+     Direct answer:
+    </strong>
+    Tighten the prompt into three durable, machine-readable directives (delegation-first, handoff-first, model-selection-first), remove ambiguous names in favor of
+    <em>
+     designated agents
+    </em>
+    , and add a reusable handoff template, explicit escalation rules, and conservative model/effort/speed presets to enforce token thriftiness.
+   </p>
+   <h3>
+    Quick comparison of proposed prompt attributes
+   </h3>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Attribute
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Current prompt
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Suggested change
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Why it matters
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Example outcome
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        Clarity
+       </strong>
+      </th>
+      <td>
+       Ambiguous agent names
+      </td>
+      <td>
+       Use
+       <em>
+        designated agent
+       </em>
+       placeholders + mapping table
+      </td>
+      <td>
+       Avoids brittle references; easier to update
+      </td>
+      <td>
+       Fewer failed delegations
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Delegation rule
+       </strong>
+      </th>
+      <td>
+       “when feasible”
+      </td>
+      <td>
+       Define feasibility criteria
+      </td>
+      <td>
+       Prevents over-delegation and quality loss
+      </td>
+      <td>
+       Clear decision boundary
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Handoff completeness
+       </strong>
+      </th>
+      <td>
+       High-level ask
+      </td>
+      <td>
+       Provide a structured handoff template
+      </td>
+      <td>
+       Ensures smooth transfer and fewer follow-ups
+      </td>
+      <td>
+       Faster autonomous execution
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Model selection
+       </strong>
+      </th>
+      <td>
+       Vague
+      </td>
+      <td>
+       Preset model/effort/speed tiers
+      </td>
+      <td>
+       Controls token spend predictably
+      </td>
+      <td>
+       Consistent cost/performance tradeoffs
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Permanence
+       </strong>
+      </th>
+      <td>
+       “Make these 3 directives permanent”
+      </td>
+      <td>
+       Add explicit system-prompt phrasing
+      </td>
+      <td>
+       Ensures future responses follow rules
+      </td>
+      <td>
+       Durable behavior across turns
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <h3>
+    Recommended rewritten prompt (copy-paste ready)
+   </h3>
+   <p>
+    <strong>
+     System directive (permanent):
+    </strong>
+    <strong>
+     Always
+    </strong>
+    follow these three rules for every proposed step:
+   </p>
+   <ol>
+    <li>
+     <p>
+      <strong>
+       Delegate when feasible:
+      </strong>
+      If a task meets the
+      <em>
+       delegation criteria
+      </em>
+      below, assign it to the
+      <strong>
+       designated agent
+      </strong>
+      mapped in the Agent Mapping Table.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Handoff-first:
+      </strong>
+      If delegating, produce a complete handoff package (see template) and instruct the designated agent to communicate with all collaborators about understanding, approach, status, outcomes, and next steps.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Conservative model plan:
+      </strong>
+      For every action, state the
+      <strong>
+       model tier
+      </strong>
+      ,
+      <strong>
+       effort level
+      </strong>
+      , and
+      <strong>
+       speed
+      </strong>
+      to use, choosing the lowest-cost option that preserves project quality.
+These rules are permanent and must be applied to all future steps.
+     </p>
+    </li>
+   </ol>
+   <p>
+    <strong>
+     Delegation criteria (apply in order):
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Task is routine, deterministic, or I/O bound;
+      <strong>
+       or
+      </strong>
+     </p>
+    </li>
+    <li>
+     <p>
+      Task requires specialized tooling available to a designated agent;
+      <strong>
+       and
+      </strong>
+     </p>
+    </li>
+    <li>
+     <p>
+      Delegation will not reduce final deliverable quality or violate privacy/compliance.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Agent Mapping Table:
+    </strong>
+    Replace agent names with your current preferred services (e.g., Agent A = your cloud assistant; Agent B = your code copilot).
+   </p>
+   <h3>
+    Handoff prompt template (use verbatim)
+   </h3>
+   <p>
+    <strong>
+     Handoff: [Task Title]
+    </strong>
+    <strong>
+     Objective:
+    </strong>
+    One-line goal.
+    <strong>
+     Scope:
+    </strong>
+    Deliverables, acceptance criteria, constraints, deadline.
+    <strong>
+     Context:
+    </strong>
+    Key background, relevant files/links, stakeholders.
+    <strong>
+     Approach:
+    </strong>
+    Proposed steps, tools to use, data access required.
+    <strong>
+     Communication plan:
+    </strong>
+    Notify collaborators: confirm understanding; provide weekly status or immediate blockers; report outcomes and recommended next steps.
+    <strong>
+     Escalation:
+    </strong>
+    If blocked &gt; X hours, escalate to [Owner].
+    <strong>
+     Quality checks:
+    </strong>
+    Tests, review criteria, and sign-off process.
+    <strong>
+     Permissions:
+    </strong>
+    Data/privacy constraints.
+    <strong>
+     Contact:
+    </strong>
+    Primary owner and backup.
+   </p>
+   <h3>
+    Model / effort / speed presets (examples)
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Tier 1 (Conservative):
+      </strong>
+      small model;
+      <em>
+       low
+      </em>
+      effort;
+      <em>
+       slow
+      </em>
+      speed — for routine parsing, summarization, or deterministic tasks.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Tier 2 (Balanced):
+      </strong>
+      medium model;
+      <em>
+       medium
+      </em>
+      effort;
+      <em>
+       normal
+      </em>
+      speed — for synthesis, planning, or light creative work.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Tier 3 (High quality):
+      </strong>
+      large model;
+      <em>
+       high
+      </em>
+      effort;
+      <em>
+       fast
+      </em>
+      speed — only for final deliverables or high-risk decisions.
+     </p>
+    </li>
+   </ul>
+   <p>
+    Use routing: start at Tier 1, escalate only if acceptance criteria fail. This architecture reduces redundant context and inter-agent chatter, which are major token drivers.
+    glean.com. How to optimize token efficiency in agentic systems
+    Towards Data Science. Agentic AI: How to Save on Tokens | Towards Data Science
+   </p>
+   <h3>
+    Additions and guardrails
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Token-aware checklist:
+      </strong>
+      require an explicit token-cost estimate and justification for any Tier 3 call.
+      diginsight.github.io. How to Optimize Token Consumption During Prompt Orchestrations – Diginsight Team Knowledge Journey
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Caching &amp; reuse rule:
+      </strong>
+      prefer cached results or deterministic tools before invoking models.
+      Towards Data Science. Agentic AI: How to Save on Tokens | Towards Data Science
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Audit log:
+      </strong>
+      every delegation must append the handoff package to a shared log for traceability.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Next step (if you want):
+    </strong>
+    I can convert this into a one-paragraph system prompt and a short checklist you can paste into your workflow.
+   </p>
+   <a href="https://www.glean.com/perspectives/how-to-optimize-token-efficiency-in-agentic-systems?utm_source=copilot.com">
+    <p>
+     www.glean.com
+    </p>
+    <p>
+     How to optimize token efficiency in agentic systems
+    </p>
+   </a>
+   <a href="https://towardsdatascience.com/agentic-ai-how-to-save-on-tokens/?utm_source=copilot.com">
+    <p>
+     Towards Data Science
+    </p>
+    <p>
+     Agentic AI: How to Save on Tokens | Towards Data Science
+    </p>
+   </a>
+   <h5>
+    You said
+   </h5>
+   How would a one-paragraph system prompt and a short checklist you can paste into your workflow work/improve a system permanent directive?
+   <h6>
+    Copilot said
+   </h6>
+   <h3>
+    How a one-paragraph system prompt and short checklist improve a permanent directive
+   </h3>
+   <p>
+    A
+    <strong>
+     single-paragraph system prompt
+    </strong>
+    gives a compact, machine-readable rule that the assistant can apply consistently across turns, reducing ambiguity and ensuring the three directives (delegate-first, handoff-first, model-selection-first) are always enforced; the
+    <strong>
+     short checklist
+    </strong>
+    translates that rule into human-actionable steps you can paste into workflows, templates, or runbooks so collaborators and automation agents make the same tradeoffs, minimize token use, and follow the same handoff conventions. Together they
+    <strong>
+     shrink decision friction
+    </strong>
+    ,
+    <strong>
+     standardize delegation
+    </strong>
+    , and
+    <strong>
+     limit expensive model calls
+    </strong>
+    by making escalation explicit, providing deterministic feasibility checks, and embedding token-aware defaults that are easy to audit and update.
+   </p>
+   <h3>
+    One-paragraph system prompt (paste-ready)
+   </h3>
+   <p>
+    <strong>
+     System directive:
+    </strong>
+    Always apply these three permanent rules to every proposed step:
+    <strong>
+     (1) Delegate when feasible
+    </strong>
+    — if a task is routine, deterministic, I/O bound, or requires a tool the designated agent has, assign it to the mapped agent instead of running a large model;
+    <strong>
+     (2) Handoff-first
+    </strong>
+    — when delegating, produce a complete handoff package using the standard handoff template and instruct the agent to confirm understanding with all collaborators, provide status updates, report outcomes, and recommend next steps;
+    <strong>
+     (3) Conservative model plan
+    </strong>
+    — for any action you will perform, state the model tier, effort level, and speed, defaulting to the lowest-cost tier that preserves quality and requiring a token-cost justification for any high-tier call; enforce caching, reuse, and a token-aware escalation path (start low, validate, then escalate) and append every delegation and model decision to the audit log for traceability.
+   </p>
+   <h3>
+    Short checklist to paste into your workflow
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Decision gate
+      </strong>
+      : For each task, ask:
+      <em>
+       Is it routine, deterministic, I/O bound, or tool-specific?
+      </em>
+     </p>
+     <ul>
+      <li>
+       <p>
+        <strong>
+         Yes
+        </strong>
+        → Delegate to mapped agent.
+       </p>
+      </li>
+      <li>
+       <p>
+        <strong>
+         No
+        </strong>
+        → Continue below.
+       </p>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Agent mapping
+      </strong>
+      : Use your Agent Mapping Table (e.g., Google Jules = Agent A; Gemini = Agent B; Antigravity = Agent C; Copilot = Agent D).
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Handoff package
+      </strong>
+      : Always include these fields when delegating:
+      <strong>
+       Task Title; Objective; Scope &amp; Acceptance Criteria; Context &amp; Links; Proposed Approach; Communication Plan; Escalation Path; Quality Checks; Permissions; Primary Owner &amp; Backup.
+      </strong>
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Confirmation step
+      </strong>
+      : Require the receiving agent to acknowledge understanding and list planned activities and checkpoints before work begins.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Model plan
+      </strong>
+      : For any in-chat work, specify
+      <strong>
+       Model Tier
+      </strong>
+      (Tier 1 conservative / Tier 2 balanced / Tier 3 high quality),
+      <strong>
+       Effort
+      </strong>
+      (low/medium/high),
+      <strong>
+       Speed
+      </strong>
+      (slow/normal/fast). Default: Tier 1, low effort, slow speed.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Token justification
+      </strong>
+      : If choosing Tier 3, add a one-line justification and estimated token cost.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Cache first
+      </strong>
+      : Check for cached outputs, prior handoffs, or deterministic tools before invoking a model.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Audit log
+      </strong>
+      : Append handoff package and model decision to the shared log with timestamp and owner.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Fallback rule
+      </strong>
+      : If delegated agent reports blocker &gt; X hours, escalate to the named owner and consider a single targeted model call at Tier 2 to unblock.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Periodic review
+      </strong>
+      : Weekly review of Tier 3 calls and audit log entries to refine delegation criteria and update agent mappings.
+     </p>
+    </li>
+   </ul>
+   <p>
+    If you want, I can convert the one-paragraph system prompt into a single-line policy for automation, or produce a compact JSON handoff template and a ready-to-paste Agent Mapping Table for your workflow. Which would you prefer?
+   </p>
+   <h5>
+    You said
+   </h5>
+   what's the benefit of a json handoff template and an agent mapping table?
+   <h6>
+    Copilot said
+   </h6>
+   <h3>
+    Overview
+   </h3>
+   <p>
+    A
+    <strong>
+     JSON handoff template
+    </strong>
+    and an
+    <strong>
+     Agent Mapping Table
+    </strong>
+    make delegation repeatable, machine-readable, and auditable. Together they reduce token waste by enabling deterministic routing, automated handoffs, and minimal back-and-forth clarification.
+   </p>
+   <h3>
+    Quick comparison of key attributes
+   </h3>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Attribute
+       </strong>
+      </th>
+      <th>
+       <strong>
+        JSON handoff template
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Agent Mapping Table
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Why it matters
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        Machine-readability
+       </strong>
+      </th>
+      <td>
+       Structured JSON; easy to parse
+      </td>
+      <td>
+       Simple key→agent mapping
+      </td>
+      <td>
+       Enables automation and programmatic routing
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Completeness
+       </strong>
+      </th>
+      <td>
+       Explicit fields for scope, checks, escalation
+      </td>
+      <td>
+       Maps capabilities, access, and owner
+      </td>
+      <td>
+       Reduces clarifying messages and rework
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Traceability
+       </strong>
+      </th>
+      <td>
+       Single object appended to logs
+      </td>
+      <td>
+       Single source of truth for who owns what
+      </td>
+      <td>
+       Faster audits and token-efficient troubleshooting
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Reusability
+       </strong>
+      </th>
+      <td>
+       Reused across tasks and agents
+      </td>
+      <td>
+       Reused for routing decisions
+      </td>
+      <td>
+       Lowers repeated prompt construction cost
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Validation
+       </strong>
+      </th>
+      <td>
+       Schema validation prevents missing info
+      </td>
+      <td>
+       Quick feasibility checks before delegation
+      </td>
+      <td>
+       Prevents failed delegations that cost tokens
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <h3>
+    Benefits of a JSON handoff template
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Deterministic content
+      </strong>
+      — every handoff contains the same fields so agents and automations know exactly what to read and act on.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Easy validation
+      </strong>
+      — schemas let you reject incomplete handoffs before sending, avoiding costly clarification loops.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Compact, parsable payloads
+      </strong>
+      — JSON is smaller and more token-efficient than verbose prose when consumed by models or services.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Automatable logging
+      </strong>
+      — append the JSON object to an audit log for searchable history without extra summarization.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Faster onboarding for agents
+      </strong>
+      — agents can auto-generate checklists, tickets, or calendar events from the JSON with minimal extra context.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Benefits of an Agent Mapping Table
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Immediate routing
+      </strong>
+      — map task types to the best-capable agent so the assistant can delegate without trial-and-error.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Capability-aware decisions
+      </strong>
+      — include agent capabilities, access scopes, and cost profile to choose the most token- and cost-efficient target.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Clear ownership
+      </strong>
+      — each task has a named owner and backup, reducing follow-up queries.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Policy and compliance gating
+      </strong>
+      — mark agents that can or cannot handle sensitive data to avoid costly misroutes.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Easier updates
+      </strong>
+      — change one table entry to reroute many workflows without rewriting prompts.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Implementation tips (practical, token-conscious)
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Keep the JSON minimal
+      </strong>
+      — required fields only; optional fields added only when needed.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Validate locally
+      </strong>
+      before sending to an agent to avoid back-and-forth.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Cache agent responses
+      </strong>
+      and reuse them for similar tasks instead of re-querying models.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Prefer small, deterministic tools
+      </strong>
+      for I/O tasks and reserve high-tier models for exceptions with a one-line justification.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Store mapping and schema in a central config
+      </strong>
+      so the assistant can reference them programmatically.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Ready-to-use examples
+   </h3>
+   <p>
+    <strong>
+     Minimal JSON handoff schema (example)
+    </strong>
+   </p>
+   json
+   <pre><code>{
+  "task_id":"string",
+  "title":"string",
+  "objective":"string",
+  "scope":{"deliverables":"string","deadline":"YYYY-MM-DD"},
+  "context":"string",
+  "approach":"string",
+  "communication":{"confirm_by":"hours","status_frequency":"string"},
+  "escalation":{"after_hours":number,"owner":"string"},
+  "quality_checks":"string",
+  "permissions":"string",
+  "owner":"string",
+  "backup":"string"
+}
+</code></pre>
+   <p>
+    <strong>
+     Compact Agent Mapping Table (paste-ready)
+    </strong>
+   </p>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Agent Key
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Primary Use
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Capabilities
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Access / Notes
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        Jules
+       </strong>
+      </th>
+      <td>
+       Data ingestion
+      </td>
+      <td>
+       API connectors; deterministic ETL
+      </td>
+      <td>
+       Has Google Drive access
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Gemini
+       </strong>
+      </th>
+      <td>
+       Creative synthesis
+      </td>
+      <td>
+       Medium-cost model; good for drafts
+      </td>
+      <td>
+       No PII handling
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Antigravity
+       </strong>
+      </th>
+      <td>
+       Automation &amp; scheduling
+      </td>
+      <td>
+       Calendar, ticket creation
+      </td>
+      <td>
+       Can escalate to Ops
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Copilot
+       </strong>
+      </th>
+      <td>
+       Code tasks
+      </td>
+      <td>
+       Repo access; CI triggers
+      </td>
+      <td>
+       Requires repo token
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <p>
+    <strong>
+     Bottom line:
+    </strong>
+    JSON handoffs + a maintained agent map convert ambiguous, chatty delegation into compact, automatable actions that save tokens, reduce latency, and improve reliability.
+   </p>
+   <h5>
+    You said
+   </h5>
+   can i automate local validation and creation of reuseable caches of agent responses and mapping/schema storage/reference?
+   <h6>
+    Copilot said
+   </h6>
+   <p>
+    <strong>
+     Yes — you can automate local validation, create reusable caches of agent responses, and store/serve mapping and schema references; do it with layered caches, schema-validated JSON handoffs, and a small orchestration layer that enforces TTLs, validation, and audit logging.
+    </strong>
+   </p>
+   <h3>
+    How to implement (high-level)
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Layered caching:
+      </strong>
+      keep short‑TTL local caches for high-frequency reads, a shared local cache for cross-agent reuse, and a fallback remote/longer‑TTL store for heavier artifacts.
+      <strong>
+       Cache by semantic key where appropriate
+      </strong>
+      and tune TTLs by blast radius.
+      AWS Documentation. AGENTPERF03-BP04 Establish efficient agent caching and data access patterns - Agentic AI Lens
+      AWS Documentation. AGENTSUS02-BP02 Establish efficient agent caching strategies - Agentic AI Lens
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Local validation:
+      </strong>
+      validate every handoff JSON against a compact schema before writing to cache; reject incomplete handoffs to avoid costly clarification loops.
+      iamstackwell.com. AI Agent Caching: How to Cut Cost and Latency Without Serving Stale Junk :: I Am Stackwell
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Reuseable responses:
+      </strong>
+      store model outputs with metadata (prompt hash, model tier, timestamp, input fingerprint) so you can safely reuse or invalidate them.
+      AWS Documentation. AGENTPERF03-BP04 Establish efficient agent caching and data access patterns - Agentic AI Lens
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Comparison table (quick decision aid)
+   </h3>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Approach
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Pros
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Cons
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Best for
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        Local single-node cache
+       </strong>
+      </th>
+      <td>
+       Lowest latency; offline-friendly
+      </td>
+      <td>
+       Not shared across agents
+      </td>
+      <td>
+       Solo dev or single-agent workflows
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Shared local cache (LAN/DB)
+       </strong>
+      </th>
+      <td>
+       Cross-agent hits; fast
+      </td>
+      <td>
+       Requires sync/invalidation
+      </td>
+      <td>
+       Small fleets on same infra
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Hybrid local+remote
+       </strong>
+      </th>
+      <td>
+       Best hit rates; durable
+      </td>
+      <td>
+       More infra complexity
+      </td>
+      <td>
+       Multi-agent production systems
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <h3>
+    Practical steps to automate (concrete)
+   </h3>
+   <ol>
+    <li>
+     <p>
+      <strong>
+       Define minimal JSON schema
+      </strong>
+      for handoffs and agent-mapping; include required fields only (task_id, title, objective, owner, ttl, fingerprint).
+      <strong>
+       Validate locally
+      </strong>
+      before any delegation.
+      iamstackwell.com. AI Agent Caching: How to Cut Cost and Latency Without Serving Stale Junk :: I Am Stackwell
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Cache key strategy:
+      </strong>
+      use deterministic keys for I/O reads and
+      <em>
+       semantic
+      </em>
+      keys (embedding or normalized query hash) for retrieval results to increase hit rates.
+      AWS Documentation. AGENTPERF03-BP04 Establish efficient agent caching and data access patterns - Agentic AI Lens
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Orchestration layer:
+      </strong>
+      a tiny service (or script) that: validates handoff JSON, writes to cache, records audit entry, and returns a short token/handle to reference the cached item.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Invalidation &amp; TTLs:
+      </strong>
+      set TTLs by data volatility; require explicit refresh for high‑risk items. Monitor hit rates and adjust.
+      AWS Documentation. AGENTSUS02-BP02 Establish efficient agent caching strategies - Agentic AI Lens
+     </p>
+    </li>
+   </ol>
+   <h3>
+    Clarifying questions and decision points
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       What infra do you prefer
+      </strong>
+      (local files, SQLite, Redis, or a small HTTP cache)?
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Which agents must share caches
+      </strong>
+      (Jules/Gemini/Antigravity/Copilot mapping)?
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       What are your freshness tolerances
+      </strong>
+      for different data types (seconds/minutes/hours/days)?
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Risks, trade-offs, and mitigations
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Staleness risk:
+      </strong>
+      caching reduces cost but can serve stale answers; mitigate with conservative TTLs and explicit refresh triggers.
+      iamstackwell.com. AI Agent Caching: How to Cut Cost and Latency Without Serving Stale Junk :: I Am Stackwell
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Complexity vs savings:
+      </strong>
+      shared caches add orchestration overhead; start minimal (local + schema validation) and evolve to shared layers as hit rates justify it.
+      AWS Documentation. AGENTSUS02-BP02 Establish efficient agent caching strategies - Agentic AI Lens
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     If you want, I can generate a minimal JSON schema, a sample local validation script (SQLite/Redis), and a compact orchestration spec you can drop into your workflow.
+    </strong>
+   </p>
+   <a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf03-bp04.html?utm_source=copilot.com">
+    <p>
+     AWS Documentation
+    </p>
+    <p>
+     AGENTPERF03-BP04 Establish efficient agent caching and data access patterns - Agentic AI Lens
+    </p>
+   </a>
+   <a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsus02-bp02.html?utm_source=copilot.com">
+    <p>
+     AWS Documentation
+    </p>
+    <p>
+     AGENTSUS02-BP02 Establish efficient agent caching strategies - Agentic AI Lens
+    </p>
+   </a>
+   <h5>
+    You said
+   </h5>
+   Infra: local or sqlite or http. These agents must share caches and collaborate: codex/Jules/Gemini/Antigravity/Copilot mapping. Freshness tolerance: minutes to hours
+   <h6>
+    Copilot said
+   </h6>
+   <h3>
+    Architecture overview
+   </h3>
+   <p>
+    A
+    <strong>
+     hybrid local+HTTP cache
+    </strong>
+    with a
+    <strong>
+     SQLite backing store
+    </strong>
+    gives the best tradeoff for your infra constraints: low-latency local reads, shared cross-agent access via a tiny HTTP cache service, and durable storage in SQLite. Agents read/write through the HTTP API so
+    <strong>
+     codex, Jules, Gemini, Antigravity, and Copilot
+    </strong>
+    can share cached responses and handoff objects with consistent validation and TTL enforcement.
+   </p>
+   <h3>
+    Cache design, keys, and TTL strategy
+   </h3>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Component
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Design
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Why
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        Cache key
+       </strong>
+      </th>
+      <td>
+       <code>
+        agentKey:resourceType:sha256(normalizedInput)
+       </code>
+      </td>
+      <td>
+       Deterministic, collision-resistant, small
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Input fingerprint
+       </strong>
+      </th>
+      <td>
+       Normalize whitespace; lowercase; remove ephemeral tokens; then SHA‑256
+      </td>
+      <td>
+       Ensures semantically identical inputs map to same key
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        TTL tiers
+       </strong>
+      </th>
+      <td>
+       <strong>
+        Volatile:
+       </strong>
+       1–5 minutes;
+       <strong>
+        Moderate:
+       </strong>
+       15–60 minutes;
+       <strong>
+        Stable:
+       </strong>
+       2–12 hours
+      </td>
+      <td>
+       Matches your freshness tolerance of minutes→hours
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Validation
+       </strong>
+      </th>
+      <td>
+       JSON Schema validation before write
+      </td>
+      <td>
+       Prevents incomplete handoffs and failed delegations
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Metadata
+       </strong>
+      </th>
+      <td>
+       store
+       <code>
+        modelTier
+       </code>
+       ,
+       <code>
+        promptHash
+       </code>
+       ,
+       <code>
+        createdAt
+       </code>
+       ,
+       <code>
+        expiresAt
+       </code>
+       ,
+       <code>
+        owner
+       </code>
+       ,
+       <code>
+        etag
+       </code>
+      </td>
+      <td>
+       Enables safe reuse and conditional GETs
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Eviction
+       </strong>
+      </th>
+      <td>
+       LRU + TTL enforcement; manual invalidation via API
+      </td>
+      <td>
+       Keeps storage bounded and predictable
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <h3>
+    Validation, schema, and local checks
+   </h3>
+   <h4>
+    JSON Schema (minimal, required fields)
+   </h4>
+   json
+   <pre><code>{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "type":"object",
+  "required":["task_id","title","objective","owner","created_at","ttl_seconds"],
+  "properties":{
+    "task_id":{"type":"string"},
+    "title":{"type":"string"},
+    "objective":{"type":"string"},
+    "owner":{"type":"string"},
+    "created_at":{"type":"string","format":"date-time"},
+    "ttl_seconds":{"type":"integer","minimum":60},
+    "scope":{"type":"object"},
+    "approach":{"type":"string"},
+    "communication":{"type":"object"},
+    "fingerprint":{"type":"string"}
+  },
+  "additionalProperties":false
+}
+</code></pre>
+   <h4>
+    Local validation flow
+   </h4>
+   <ol>
+    <li>
+     <p>
+      Compute
+      <strong>
+       fingerprint
+      </strong>
+      from normalized input.
+     </p>
+    </li>
+    <li>
+     <p>
+      Validate JSON against schema using
+      <code>
+       jsonschema
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      If valid, compute key and
+      <code>
+       expiresAt = createdAt + ttl_seconds
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      Write to SQLite and publish a short notification to the HTTP cache layer.
+     </p>
+    </li>
+   </ol>
+   <h3>
+    Storage and HTTP cache API (SQLite + tiny REST layer)
+   </h3>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Endpoint
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Method
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Behavior
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <code>
+        POST /cache
+       </code>
+      </th>
+      <td>
+       POST
+      </td>
+      <td>
+       Validate payload; store record; return
+       <code>
+        key
+       </code>
+       ,
+       <code>
+        etag
+       </code>
+       ,
+       <code>
+        expiresAt
+       </code>
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <code>
+        GET /cache/{key}
+       </code>
+      </th>
+      <td>
+       GET
+      </td>
+      <td>
+       Return cached object if not expired; support
+       <code>
+        If-None-Match
+       </code>
+       with
+       <code>
+        etag
+       </code>
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <code>
+        HEAD /cache/{key}
+       </code>
+      </th>
+      <td>
+       HEAD
+      </td>
+      <td>
+       Return metadata only for freshness checks
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <code>
+        DELETE /cache/{key}
+       </code>
+      </th>
+      <td>
+       DELETE
+      </td>
+      <td>
+       Manual invalidation
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <code>
+        GET /search?agent=&amp;type=&amp;fingerprint=
+       </code>
+      </th>
+      <td>
+       GET
+      </td>
+      <td>
+       Query by metadata for reuse
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <p>
+    <strong>
+     Implementation notes:
+    </strong>
+    run the HTTP service locally or on a small LAN host; SQLite file is the durable backing store; use WAL mode for concurrency.
+   </p>
+   <h3>
+    Orchestration, sync, and collaboration patterns
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Write path:
+      </strong>
+      agent validates → POST
+      <code>
+       /cache
+      </code>
+      → HTTP service writes to SQLite → HTTP service publishes a short notification (file touch, local pub/sub, or Redis if available).
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Read path:
+      </strong>
+      agent computes key → HEAD
+      <code>
+       /cache/{key}
+      </code>
+      to check freshness → GET if needed → use cached response or fall back to model.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Consistency:
+      </strong>
+      use
+      <code>
+       etag
+      </code>
+      and
+      <code>
+       If-None-Match
+      </code>
+      to avoid re-downloading large payloads.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Sync across agents:
+      </strong>
+      all agents use the same HTTP endpoint and Agent Mapping Table so they share keys and metadata.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Escalation:
+      </strong>
+      if cached item is expired or missing, follow the delegation-first rule: attempt Tier 1 deterministic tool, then Tier 2 model, only Tier 3 with justification.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Audit:
+      </strong>
+      append every write and model call to an audit table in SQLite with
+      <code>
+       actor
+      </code>
+      ,
+      <code>
+       action
+      </code>
+      ,
+      <code>
+       modelTier
+      </code>
+      ,
+      <code>
+       tokenEstimate
+      </code>
+      ,
+      <code>
+       timestamp
+      </code>
+      .
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Security, permissions, and freshness controls
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Access control:
+      </strong>
+      require an API key per agent; map keys to agent identities in the Agent Mapping Table.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       PII gating:
+      </strong>
+      mark handoffs with
+      <code>
+       permissions
+      </code>
+      field; HTTP service rejects writes flagged as sensitive unless agent has clearance.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       TTL policy enforcement:
+      </strong>
+      HTTP service enforces TTL; clients may request
+      <code>
+       force_refresh=true
+      </code>
+      only if owner or backup authorizes.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Freshness checks:
+      </strong>
+      clients should prefer HEAD for quick freshness decisions to save tokens.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Example artifacts you can paste
+   </h3>
+   <h4>
+    Minimal SQLite schema
+   </h4>
+   sql
+   <pre><code>CREATE TABLE cache (
+  key TEXT PRIMARY KEY,
+  agent_key TEXT,
+  resource_type TEXT,
+  fingerprint TEXT,
+  payload JSON,
+  created_at TEXT,
+  expires_at TEXT,
+  etag TEXT,
+  model_tier TEXT
+);
+CREATE TABLE audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  key TEXT,
+  actor TEXT,
+  action TEXT,
+  model_tier TEXT,
+  token_estimate INTEGER,
+  ts TEXT
+);
+</code></pre>
+   <h4>
+    Example JSON handoff (compact)
+   </h4>
+   json
+   <pre><code>{
+  "task_id":"task-20260716-001",
+  "title":"Extract Q2 metrics",
+  "objective":"Produce CSV of Q2 active users by region",
+  "owner":"Jules",
+  "created_at":"2026-07-16T23:30:00Z",
+  "ttl_seconds":3600,
+  "fingerprint":"sha256:abcd1234...",
+  "scope":{"deliverables":"CSV","deadline":"2026-07-17T12:00:00Z"}
+}
+</code></pre>
+   <h4>
+    Compact Agent Mapping Table
+   </h4>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Agent Key
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Primary Use
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Capabilities / Notes
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        codex
+       </strong>
+      </th>
+      <td>
+       Code generation
+      </td>
+      <td>
+       Repo access; token-limited
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Jules
+       </strong>
+      </th>
+      <td>
+       Data ingestion
+      </td>
+      <td>
+       Drive and API connectors
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Gemini
+       </strong>
+      </th>
+      <td>
+       Creative synthesis
+      </td>
+      <td>
+       Medium-cost model
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Antigravity
+       </strong>
+      </th>
+      <td>
+       Automation
+      </td>
+      <td>
+       Scheduling and tickets
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Copilot
+       </strong>
+      </th>
+      <td>
+       Code execution
+      </td>
+      <td>
+       CI triggers and tests
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <h3>
+    Minimal Python validation + cache write (paste-ready)
+   </h3>
+   python
+   <pre><code>import hashlib, json, requests, datetime
+from jsonschema import validate
+
+SCHEMA = {...}  # paste schema above
+def fingerprint(text):
+    norm = " ".join(text.split()).lower()
+    return hashlib.sha256(norm.encode()).hexdigest()
+
+def validate_and_post(handoff, cache_url, api_key):
+    validate(instance=handoff, schema=SCHEMA)
+    key = f"{handoff['owner']}:{handoff['task_id']}:{handoff['fingerprint']}"
+    headers = {"Authorization":f"Bearer {api_key}"}
+    resp = requests.post(f"{cache_url}/cache", json={"key":key,"payload":handoff}, headers=headers)
+    return resp.json()
+</code></pre>
+   <h3>
+    Operational recommendations and next steps
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Bootstrap:
+      </strong>
+      deploy the HTTP cache service with SQLite on a small host accessible to all agents.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Start conservative:
+      </strong>
+      default TTLs to 15 minutes for most outputs; tune by monitoring hit rates.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Measure:
+      </strong>
+      track cache hit ratio, average token savings per hit, and frequency of Tier 3 escalations.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Iterate:
+      </strong>
+      increase reuse and lower TTLs for deterministic outputs; tighten TTLs for volatile data.
+     </p>
+    </li>
+   </ul>
+   <p>
+    If you want, I will produce the
+    <strong>
+     complete HTTP cache spec
+    </strong>
+    (OpenAPI), a
+    <strong>
+     ready-to-run SQLite + Flask
+    </strong>
+    reference implementation, and a
+    <strong>
+     small test harness
+    </strong>
+    that demonstrates agent read/write flows and measures token savings.
+   </p>
+   <h5>
+    You said
+   </h5>
+   draft a comprehensive proposal for implementation for review that covers everything
+   <h6>
+    Copilot said
+   </h6>
+   <h3>
+    Executive Summary
+   </h3>
+   <p>
+    This proposal describes a complete, review-ready plan to implement a
+    <strong>
+     shared agent cache and validated handoff system
+    </strong>
+    enabling
+    <strong>
+     codex, Jules, Gemini, Antigravity, and Copilot
+    </strong>
+    to share deterministic outputs, JSON handoffs, and reusable model responses. The solution is a
+    <strong>
+     hybrid local + HTTP cache backed by SQLite
+    </strong>
+    with optional Redis pub/sub, schema validation, TTL enforcement, audit logging, API key auth, PII gating, and a small client library for agent integration. The goal is to
+    <strong>
+     reduce token usage
+    </strong>
+    , speed collaboration, and make delegation deterministic while preserving quality and security. The recommended timeline is
+    <strong>
+     6 weeks
+    </strong>
+    with phased rollout, canary agents, and weekly reviews.
+   </p>
+   <h3>
+    Objectives and Scope
+   </h3>
+   <p>
+    <strong>
+     Primary objectives
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Reduce token consumption
+      </strong>
+      by reusing validated outputs and avoiding redundant model calls.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Standardize delegation
+      </strong>
+      with a machine-readable JSON handoff template and Agent Mapping Table.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Enable cross-agent collaboration
+      </strong>
+      so codex, Jules, Gemini, Antigravity, and Copilot share cached artifacts.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Enforce quality and safety
+      </strong>
+      via schema validation, PII gating, and audit logs.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     In scope
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      HTTP cache API OpenAPI spec; JSON schemas; SQLite schema and migrations; Flask reference implementation; Python client; validation scripts; CI tests; sample agent integrations; deployment guide; monitoring and metrics; rollout plan; cost and effort estimates; test harness to measure token savings.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Out of scope
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Hosted cloud managed DBs beyond optional Redis; full enterprise SSO integration; long-term archival beyond SQLite retention policy unless requested.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Architecture and Core Components
+   </h3>
+   <h4>
+    System overview
+   </h4>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Local HTTP cache service
+      </strong>
+      : small REST API that all agents call for reads/writes.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       SQLite backing store
+      </strong>
+      : durable storage in WAL mode for concurrency.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Optional Redis pub/sub
+      </strong>
+      : lightweight notifications for cross-agent invalidation and canary signals.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Client library
+      </strong>
+      : Python helpers for fingerprinting, HEAD-first freshness checks, conditional GETs, and write helpers.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Validation layer
+      </strong>
+      : JSON Schema validation before writes.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Audit store
+      </strong>
+      : audit table in SQLite for every write and model call with metadata and token estimates.
+     </p>
+    </li>
+   </ul>
+   <h4>
+    API endpoints
+   </h4>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Endpoint
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Method
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Purpose
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        /cache
+       </strong>
+      </th>
+      <td>
+       POST
+      </td>
+      <td>
+       Validate and store handoff or response; return key, etag, expiresAt
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        /cache/{key}
+       </strong>
+      </th>
+      <td>
+       GET
+      </td>
+      <td>
+       Return payload if not expired
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        /cache/{key}
+       </strong>
+      </th>
+      <td>
+       HEAD
+      </td>
+      <td>
+       Return metadata for freshness checks
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        /cache/{key}
+       </strong>
+      </th>
+      <td>
+       DELETE
+      </td>
+      <td>
+       Manual invalidation
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        /search
+       </strong>
+      </th>
+      <td>
+       GET
+      </td>
+      <td>
+       Query by agent, type, fingerprint
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <h4>
+    Key design choices
+   </h4>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Cache key format
+      </strong>
+      :
+      <code>
+       agentKey:resourceType:sha256(normalizedInput)
+      </code>
+      for determinism.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Fingerprinting
+      </strong>
+      : normalize whitespace, lowercase, remove ephemeral tokens, then SHA‑256.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       TTL tiers
+      </strong>
+      : Volatile 1–5 minutes; Moderate 15–60 minutes; Stable 2–12 hours. Default TTL
+      <strong>
+       15 minutes
+      </strong>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Eviction
+      </strong>
+      : LRU + TTL enforcement.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       ETag support
+      </strong>
+      : conditional GETs using
+      <code>
+       If-None-Match
+      </code>
+      to save bandwidth and tokens.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Audit metadata
+      </strong>
+      :
+      <code>
+       actor
+      </code>
+      ,
+      <code>
+       action
+      </code>
+      ,
+      <code>
+       modelTier
+      </code>
+      ,
+      <code>
+       tokenEstimate
+      </code>
+      ,
+      <code>
+       timestamp
+      </code>
+      .
+     </p>
+    </li>
+   </ul>
+   <h4>
+    JSON Schema highlights
+   </h4>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Required fields
+      </strong>
+      :
+      <code>
+       task_id
+      </code>
+      ,
+      <code>
+       title
+      </code>
+      ,
+      <code>
+       objective
+      </code>
+      ,
+      <code>
+       owner
+      </code>
+      ,
+      <code>
+       created_at
+      </code>
+      ,
+      <code>
+       ttl_seconds
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Optional fields
+      </strong>
+      :
+      <code>
+       scope
+      </code>
+      ,
+      <code>
+       approach
+      </code>
+      ,
+      <code>
+       communication
+      </code>
+      ,
+      <code>
+       permissions
+      </code>
+      ,
+      <code>
+       fingerprint
+      </code>
+      ,
+      <code>
+       backup
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Validation rule
+      </strong>
+      : reject writes missing required fields or with
+      <code>
+       ttl_seconds &lt; 60
+      </code>
+      .
+     </p>
+    </li>
+   </ul>
+   <h4>
+    Agent Mapping Table
+   </h4>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Agent Key
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Primary Use
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Notes
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        codex
+       </strong>
+      </th>
+      <td>
+       Code generation
+      </td>
+      <td>
+       Repo access; token-limited
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Jules
+       </strong>
+      </th>
+      <td>
+       Data ingestion
+      </td>
+      <td>
+       Drive and API connectors
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Gemini
+       </strong>
+      </th>
+      <td>
+       Creative synthesis
+      </td>
+      <td>
+       Medium-cost model
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Antigravity
+       </strong>
+      </th>
+      <td>
+       Automation
+      </td>
+      <td>
+       Scheduling and tickets
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Copilot
+       </strong>
+      </th>
+      <td>
+       Code execution
+      </td>
+      <td>
+       CI triggers and tests
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <h3>
+    Security, Permissions, and Compliance
+   </h3>
+   <p>
+    <strong>
+     Authentication
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      API key per agent; map keys to agent identity in Agent Mapping Table.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     PII gating
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      <code>
+       permissions
+      </code>
+      field required for sensitive data; HTTP service rejects writes flagged sensitive unless agent key has clearance.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Access control
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Role mapping: owner, backup, and agent scopes enforced at API layer.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Audit and traceability
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Immutable audit table entries for every write and model call with token estimates and model tier.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Operational security
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      SQLite file stored on host with file system permissions; optional disk encryption recommended for sensitive environments.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Implementation Plan and 6-Week Timeline
+   </h3>
+   <h4>
+    Week 0 Preparation
+   </h4>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Kickoff
+      </strong>
+      with stakeholders Seth and engineering lead; finalize Agent Mapping Table and clearance rules.
+     </p>
+    </li>
+   </ul>
+   <h4>
+    Week 1 Design and Schemas
+   </h4>
+   <ul>
+    <li>
+     <p>
+      Deliverables: OpenAPI draft; JSON Schema for handoffs and agent mapping; SQLite schema and migration scripts.
+     </p>
+    </li>
+   </ul>
+   <h4>
+    Week 2 Reference Implementation Core
+   </h4>
+   <ul>
+    <li>
+     <p>
+      Deliverables: Flask HTTP cache prototype; POST/GET/HEAD/DELETE endpoints; WAL mode; basic TTL enforcement; ETag support.
+     </p>
+    </li>
+   </ul>
+   <h4>
+    Week 3 Client Library and Validation
+   </h4>
+   <ul>
+    <li>
+     <p>
+      Deliverables: Python client with fingerprinting, HEAD-first checks, conditional GETs, write helper; local validation script; unit tests.
+     </p>
+    </li>
+   </ul>
+   <h4>
+    Week 4 Security, PII, and Audit
+   </h4>
+   <ul>
+    <li>
+     <p>
+      Deliverables: API key auth; PII gating enforcement; audit logging; sample agent API keys and mapping.
+     </p>
+    </li>
+   </ul>
+   <h4>
+    Week 5 Integration and Test Harness
+   </h4>
+   <ul>
+    <li>
+     <p>
+      Deliverables: Sample integrations for codex, Jules, Gemini, Antigravity, Copilot; test harness to simulate agent flows and measure token savings.
+     </p>
+    </li>
+   </ul>
+   <h4>
+    Week 6 Deployment, Monitoring, and Rollout
+   </h4>
+   <ul>
+    <li>
+     <p>
+      Deliverables: Deployment guide for local/LAN and containerized options; monitoring plan; metrics dashboards; rollout and canary plan; final documentation and review.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Milestones and acceptance
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Milestone reviews at end of Weeks 2, 4, and 6 with demos and stakeholder sign-off.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Testing, Monitoring, and Metrics
+   </h3>
+   <p>
+    <strong>
+     Test plan
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Unit tests for schema validation and client helpers.
+     </p>
+    </li>
+    <li>
+     <p>
+      Integration tests for read/write flows, TTL expiry, ETag behavior.
+     </p>
+    </li>
+    <li>
+     <p>
+      Canary tests with one agent writing and another reading.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Monitoring and metrics
+    </strong>
+   </p>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Metric
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Target
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        Cache hit ratio
+       </strong>
+      </th>
+      <td>
+       &gt; 60% within 4 weeks for deterministic outputs
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Token savings
+       </strong>
+      </th>
+      <td>
+       Measured tokens saved per week; baseline vs post-deploy
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Tier 3 escalations
+       </strong>
+      </th>
+      <td>
+       Track frequency and justification logs
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Latency
+       </strong>
+      </th>
+      <td>
+       GET &lt; 50 ms local; POST &lt; 100 ms local
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <p>
+    <strong>
+     Test harness
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Simulate agent prompts, measure model calls avoided, and compute token savings. Provide CSV and dashboard outputs.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Rollout, Operations, and Governance
+   </h3>
+   <p>
+    <strong>
+     Rollout strategy
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Phase 1: deploy to local host; enable codex and Jules as canary agents.
+     </p>
+    </li>
+    <li>
+     <p>
+      Phase 2: add Gemini and Antigravity; tune TTLs based on hit rates.
+     </p>
+    </li>
+    <li>
+     <p>
+      Phase 3: add Copilot and full audit review.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Governance
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Weekly review of Tier 3 calls and audit log.
+     </p>
+    </li>
+    <li>
+     <p>
+      Owner and backup required in every handoff; escalation after X hours configurable (default 4 hours).
+     </p>
+    </li>
+    <li>
+     <p>
+      Periodic TTL tuning based on hit ratio and freshness needs.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Cost, Effort, and Risks
+   </h3>
+   <p>
+    <strong>
+     Effort estimate
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       6 weeks
+      </strong>
+      total; team: 1 backend engineer 0.6 FTE, 1 integration engineer 0.4 FTE, 1 QA 0.2 FTE, part-time stakeholder reviews.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Budget
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Moderate
+      </strong>
+      : primarily engineering time; optional small host or container infra; negligible cloud costs if kept local.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Risks and mitigations
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Staleness
+      </strong>
+      : mitigate with conservative TTLs and force_refresh controls.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Misrouted sensitive data
+      </strong>
+      : mitigate with PII gating and agent clearance.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Low hit rates
+      </strong>
+      : mitigate by tuning fingerprinting and encouraging deterministic outputs.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Concurrency
+      </strong>
+      : use SQLite WAL and optional Redis for pub/sub.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Deliverables and Artifacts for Review
+   </h3>
+   <p>
+    <strong>
+     Code and docs
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      OpenAPI spec file.
+     </p>
+    </li>
+    <li>
+     <p>
+      JSON Schema files for handoff and agent mapping.
+     </p>
+    </li>
+    <li>
+     <p>
+      SQLite schema and migration scripts.
+     </p>
+    </li>
+    <li>
+     <p>
+      Flask reference implementation repository.
+     </p>
+    </li>
+    <li>
+     <p>
+      Python client library package.
+     </p>
+    </li>
+    <li>
+     <p>
+      CI test suite and validation scripts.
+     </p>
+    </li>
+    <li>
+     <p>
+      Sample agent integration scripts.
+     </p>
+    </li>
+    <li>
+     <p>
+      Deployment guide and container manifests.
+     </p>
+    </li>
+    <li>
+     <p>
+      Monitoring dashboard templates and test harness.
+     </p>
+    </li>
+    <li>
+     <p>
+      Executive summary and rollout checklist.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Policy artifacts
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      One-paragraph system prompt enforcing delegation-first, handoff-first, model-selection-first.
+     </p>
+    </li>
+    <li>
+     <p>
+      Short checklist for workflow paste.
+     </p>
+    </li>
+    <li>
+     <p>
+      Agent Mapping Table CSV.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Executive Summary for Review
+   </h3>
+   <p>
+    <strong>
+     What we will deliver
+    </strong>
+    : a validated, auditable, and secure shared cache enabling five agents to share deterministic outputs and handoffs, reducing token usage and improving collaboration.
+    <strong>
+     How
+    </strong>
+    : a lightweight HTTP cache backed by SQLite, schema validation, client helpers, and a phased rollout.
+    <strong>
+     When
+    </strong>
+    : 6 weeks with milestone reviews.
+    <strong>
+     Why
+    </strong>
+    : predictable token savings, fewer redundant model calls, and clearer delegation and ownership.
+   </p>
+   <p>
+    If you approve this proposal, I can start producing the full review package: OpenAPI spec, JSON schemas, SQLite migrations, Flask reference implementation, Python client, CI tests, sample integrations, deployment artifacts, monitoring dashboards, and the executive review packet.
+   </p>
+   <p>
+    Task
+   </p>
+   <p>
+    Implement Shared Agent Cache with Handoff and Validation
+   </p>
+   <h5>
+    You said
+   </h5>
+   are there other agents i should consider using?
+   <h6>
+    Copilot said
+   </h6>
+   <h3>
+    Agent options to consider
+   </h3>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Agent / Service
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Primary use
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Strengths
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Token / cost profile &amp; notes
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        Anthropic Claude
+       </strong>
+      </th>
+      <td>
+       Long-form synthesis, safe assistant tasks
+      </td>
+      <td>
+       Strong at instruction-following and safety; good for policy-sensitive text
+      </td>
+      <td>
+       Medium cost; use for balanced synthesis instead of high-tier models
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        OpenAI (GPT family / API)
+       </strong>
+      </th>
+      <td>
+       Creative synthesis, code, multi‑modal tasks
+      </td>
+      <td>
+       Broad capability set; many SDKs and ecosystem tools
+      </td>
+      <td>
+       Variable cost; pick smaller models for drafts, larger only for final outputs
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Local LLMs (Llama 2, Mistral, Falcon)
+       </strong>
+      </th>
+      <td>
+       On‑prem inference, PII‑sensitive tasks
+      </td>
+      <td>
+       Full data control; low per‑call cost after infra setup
+      </td>
+      <td>
+       Low marginal cost; higher ops overhead (GPU/infra)
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Vertex AI / Azure OpenAI
+       </strong>
+      </th>
+      <td>
+       Enterprise model hosting, data connectors
+      </td>
+      <td>
+       Managed infra, enterprise security, easy connector integration
+      </td>
+      <td>
+       Enterprise pricing; good for regulated workloads
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Automation platforms (Zapier / Make / n8n)
+       </strong>
+      </th>
+      <td>
+       Deterministic I/O, API orchestration, scheduling
+      </td>
+      <td>
+       Excellent for I/O-bound tasks and deterministic workflows
+      </td>
+      <td>
+       Very low token use (models not required)
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        RPA tools (UIPath, Playwright, Selenium)
+       </strong>
+      </th>
+      <td>
+       GUI automation, legacy app integration
+      </td>
+      <td>
+       Automates manual UI tasks that models can’t access
+      </td>
+      <td>
+       No token cost; use for repetitive UI work
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Retrieval + Vector DBs (Pinecone, Milvus, Weaviate)
+       </strong>
+      </th>
+      <td>
+       RAG, cached knowledge retrieval
+      </td>
+      <td>
+       Reduces model calls by serving context from vectors
+      </td>
+      <td>
+       Low cost per query; big token savings when paired with small models
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Speech / OCR (Whisper, Tesseract, Google Document AI)
+       </strong>
+      </th>
+      <td>
+       Transcription and document ingestion
+      </td>
+      <td>
+       Converts audio/images to text for downstream agents
+      </td>
+      <td>
+       No token cost for OCR/transcription; pre-process before model calls
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <h3>
+    Why add these agents
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Reduce token use
+      </strong>
+      by routing deterministic or I/O tasks to automation platforms and RPA instead of models.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Improve security and compliance
+      </strong>
+      by using local LLMs or enterprise-hosted models for PII or regulated data.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Lower escalation frequency
+      </strong>
+      : vector DBs + retrieval let you answer many queries with small models or cached responses.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Operational reliability
+      </strong>
+      : managed services (Vertex/Azure) simplify scaling and access control for production agents.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    How to integrate them (practical steps)
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Map capability → agent
+      </strong>
+      in your Agent Mapping Table (e.g., Retrieval → Pinecone; Automation → n8n; Transcription → Whisper).
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Add capability flags
+      </strong>
+      to the mapping:
+      <code>
+       can_handle_pii
+      </code>
+      ,
+      <code>
+       supports_api_connectors
+      </code>
+      ,
+      <code>
+       preferred_tiers
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Extend JSON schema
+      </strong>
+      to include
+      <code>
+       resource_type
+      </code>
+      and
+      <code>
+       preferred_agent
+      </code>
+      so handoffs can be auto-routed.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Update orchestration
+      </strong>
+      : HEAD-first cache check → if miss and task is I/O/deterministic, call automation/RPA → else use retrieval + Tier 1 model → escalate only when needed.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Recommended additions to your Agent Mapping Table (priority order)
+   </h3>
+   <ol>
+    <li>
+     <p>
+      <strong>
+       Retrieval / Vector DB
+      </strong>
+      (Pinecone or Milvus) —
+      <em>
+       high impact
+      </em>
+      for token savings.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Automation platform
+      </strong>
+      (n8n / Make / Zapier) —
+      <em>
+       low cost
+      </em>
+      for API orchestration and scheduling.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Local LLM runtime
+      </strong>
+      (Llama2/Mistral) —
+      <em>
+       must-have
+      </em>
+      for PII or offline work.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Anthropic Claude or equivalent
+      </strong>
+      —
+      <em>
+       safer synthesis
+      </em>
+      alternative to high‑cost models.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Speech/OCR pipeline
+      </strong>
+      (Whisper + Tesseract) —
+      <em>
+       preprocess
+      </em>
+      audio/docs to avoid unnecessary model prompts.
+     </p>
+    </li>
+   </ol>
+   <h3>
+    Next steps (actionable, paste-ready)
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Add rows
+      </strong>
+      for the five recommended agents to your Agent Mapping Table with
+      <code>
+       capabilities
+      </code>
+      ,
+      <code>
+       access notes
+      </code>
+      , and
+      <code>
+       can_handle_pii
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Create routing rules
+      </strong>
+      :
+      <code>
+       if deterministic → automation/RPA; if retrieval hit → small model; else → medium model; Tier 3 only with justification
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Prototype
+      </strong>
+      : wire one deterministic workflow (e.g., ingest CSV → Jules for ETL → store result in cache) and measure token savings for one week.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Measure &amp; tune
+      </strong>
+      : track cache hit ratio, token savings, and Tier 3 escalations; adjust TTLs and routing after two weeks.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Verdict:
+    </strong>
+    Add a small set of specialized agents (retrieval/vector DB, automation, local LLM, Claude/OpenAI alternatives, and OCR/transcription) to maximize token savings and operational resilience while keeping your current mapping (codex/Jules/Gemini/Antigravity/Copilot).
+   </p>
+   <h5>
+    You said
+   </h5>
+   To the implementation proposal, add specialized agents (retrieval/vector DB, automation, Claude/OpenAI alternatives, and OCR/transcription) to maximize token savings and operational resilience while keeping current mapping (codex/Jules/Gemini/Antigravity/Copilot).
+   <h6>
+    Copilot said
+   </h6>
+   <p>
+    I’ll update the implementation proposal to
+    <strong>
+     add the specialized agents
+    </strong>
+    you requested (retrieval/vector DB, automation, Claude/OpenAI alternatives, OCR/transcription) while
+    <strong>
+     preserving the existing mapping
+    </strong>
+    (codex, Jules, Gemini, Antigravity, Copilot). Below is a consolidated, review-ready amendment that you can merge into the main proposal.
+   </p>
+   <h3>
+    Summary of additions
+   </h3>
+   <p>
+    <strong>
+     What changed:
+    </strong>
+    The architecture, routing rules, JSON schema, agent mapping, orchestration, and rollout plan now include four specialized agent classes to maximize token savings and resilience:
+    <strong>
+     Retrieval / Vector DB
+    </strong>
+    ,
+    <strong>
+     Automation / RPA
+    </strong>
+    ,
+    <strong>
+     Alternative LLMs (Claude / OpenAI / Local LLMs)
+    </strong>
+    , and
+    <strong>
+     OCR / Transcription
+    </strong>
+    .
+    <strong>
+     Why:
+    </strong>
+    These agents reduce model calls by serving deterministic I/O, retrieval, and preprocessed content; provide safer on‑prem options for PII; and enable low‑cost automation for routine tasks.
+    <strong>
+     Scope:
+    </strong>
+    All previously defined deliverables remain; new integration examples, routing rules, schema fields, and monitoring metrics have been added.
+   </p>
+   <h3>
+    Updated Agent Mapping Table (additions + existing)
+   </h3>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Agent Key
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Primary Use
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Capabilities / Notes
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Token / Cost Profile
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        codex
+       </strong>
+      </th>
+      <td>
+       Code generation
+      </td>
+      <td>
+       Repo access; CI triggers
+      </td>
+      <td>
+       Medium
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Jules
+       </strong>
+      </th>
+      <td>
+       Data ingestion
+      </td>
+      <td>
+       Drive and API connectors
+      </td>
+      <td>
+       Low
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Gemini
+       </strong>
+      </th>
+      <td>
+       Creative synthesis
+      </td>
+      <td>
+       Medium-cost model
+      </td>
+      <td>
+       Medium
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Antigravity
+       </strong>
+      </th>
+      <td>
+       Automation
+      </td>
+      <td>
+       Scheduling and tickets
+      </td>
+      <td>
+       Low
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Copilot
+       </strong>
+      </th>
+      <td>
+       Code execution
+      </td>
+      <td>
+       CI triggers and tests
+      </td>
+      <td>
+       Medium
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Retrieval
+       </strong>
+      </th>
+      <td>
+       Vector DB / RAG
+      </td>
+      <td>
+       Pinecone/Milvus/Weaviate; fast retrieval
+      </td>
+      <td>
+       Very low per query
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Automation
+       </strong>
+      </th>
+      <td>
+       API orchestration / RPA
+      </td>
+      <td>
+       n8n/Make/Zapier; deterministic workflows
+      </td>
+      <td>
+       No model tokens
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        AltLLM
+       </strong>
+      </th>
+      <td>
+       Claude / OpenAI alternatives / Local LLMs
+      </td>
+      <td>
+       Safer synthesis; on‑prem PII handling
+      </td>
+      <td>
+       Variable; use small models first
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        OCR
+       </strong>
+      </th>
+      <td>
+       Transcription / OCR
+      </td>
+      <td>
+       Whisper/Tesseract/Document AI; preprocess docs/audio
+      </td>
+      <td>
+       No model tokens for OCR; reduces downstream tokens
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <h3>
+    Routing, Delegation, and Escalation Rules (updated)
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       HEAD-first cache check:
+      </strong>
+      Always HEAD
+      <code>
+       /cache/{key}
+      </code>
+      before any model call.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Routing priority (fast → expensive):
+      </strong>
+     </p>
+     <ol>
+      <li>
+       <p>
+        <strong>
+         Cache hit
+        </strong>
+        → use cached artifact.
+       </p>
+      </li>
+      <li>
+       <p>
+        <strong>
+         Automation / RPA
+        </strong>
+        → run deterministic I/O or API orchestration.
+       </p>
+      </li>
+      <li>
+       <p>
+        <strong>
+         Retrieval / Vector DB
+        </strong>
+        → fetch context or answers from vectors.
+       </p>
+      </li>
+      <li>
+       <p>
+        <strong>
+         OCR / Transcription
+        </strong>
+        → preprocess audio/images into text before model use.
+       </p>
+      </li>
+      <li>
+       <p>
+        <strong>
+         AltLLM (small)
+        </strong>
+        → local or Claude/alternative small models for synthesis.
+       </p>
+      </li>
+      <li>
+       <p>
+        <strong>
+         Tiered model escalation
+        </strong>
+        → Tier 1 → Tier 2 → Tier 3 only with token justification.
+       </p>
+      </li>
+     </ol>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Delegation criteria update:
+      </strong>
+      If a task is I/O-bound, retrieval-friendly, or requires document ingestion, prefer Automation/Retrieval/OCR over model calls.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Escalation rule:
+      </strong>
+      If retrieval or automation fails to meet acceptance criteria, escalate to AltLLM small; Tier 3 only after explicit token-cost justification appended to audit.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Schema and Handoff Template Changes
+   </h3>
+   <p>
+    <strong>
+     Add fields to JSON handoff schema
+    </strong>
+    (minimal additions):
+   </p>
+   <ul>
+    <li>
+     <p>
+      <code>
+       preferred_agent
+      </code>
+      : string; optional; suggests routing (e.g., "Retrieval", "Automation", "AltLLM").
+     </p>
+    </li>
+    <li>
+     <p>
+      <code>
+       resource_type
+      </code>
+      : string; e.g., "document", "audio", "query", "etl".
+     </p>
+    </li>
+    <li>
+     <p>
+      <code>
+       requires_ocr
+      </code>
+      : boolean; true if OCR/transcription required before processing.
+     </p>
+    </li>
+    <li>
+     <p>
+      <code>
+       retrieval_query
+      </code>
+      : string; optional; canonical query for vector DB lookups.
+     </p>
+    </li>
+    <li>
+     <p>
+      <code>
+       can_handle_pii
+      </code>
+      : boolean; indicates whether the task may include PII and requires AltLLM on‑prem or cleared agent.
+     </p>
+    </li>
+    <li>
+     <p>
+      <code>
+       token_estimate
+      </code>
+      : integer; required when
+      <code>
+       preferred_agent
+      </code>
+      is Tier 3 or
+      <code>
+       model_tier
+      </code>
+      is high.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Validation rules:
+    </strong>
+    reject writes missing
+    <code>
+     resource_type
+    </code>
+    when
+    <code>
+     requires_ocr
+    </code>
+    is true; require
+    <code>
+     preferred_agent
+    </code>
+    only when auto-routing is desired.
+   </p>
+   <h3>
+    Integration &amp; Implementation Additions
+   </h3>
+   <p>
+    <strong>
+     New integration deliverables (added to original list):
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Retrieval integration
+      </strong>
+      : connector to Pinecone/Milvus/Weaviate; vectorization pipeline; sample RAG flow.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Automation integration
+      </strong>
+      : sample n8n or Make flows for deterministic tasks (CSV ingestion, API calls, calendar updates).
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       AltLLM integration
+      </strong>
+      : examples for Claude and a local LLM runtime (Llama2/Mistral) with API key and clearance gating.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       OCR pipeline
+      </strong>
+      : Whisper + Tesseract example for audio and scanned PDFs; preprocessor that writes normalized text to cache.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Routing rules engine
+      </strong>
+      : small module in the client library that implements the priority list and auto-routes based on
+      <code>
+       resource_type
+      </code>
+      ,
+      <code>
+       preferred_agent
+      </code>
+      , and
+      <code>
+       can_handle_pii
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Test harness updates
+      </strong>
+      : scenarios to measure token savings from Retrieval, Automation, OCR, and AltLLM vs baseline.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Client library changes:
+    </strong>
+    add helpers for
+    <code>
+     run_retrieval_query()
+    </code>
+    ,
+    <code>
+     invoke_automation_flow()
+    </code>
+    ,
+    <code>
+     submit_for_ocr()
+    </code>
+    , and
+    <code>
+     choose_agent_by_policy()
+    </code>
+    .
+   </p>
+   <h3>
+    Monitoring, Metrics, and Acceptance Criteria (expanded)
+   </h3>
+   <p>
+    <strong>
+     New metrics to track
+    </strong>
+    (in addition to previous metrics):
+   </p>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Retrieval hit ratio
+      </strong>
+      — fraction of queries satisfied by vector DB without model calls.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Automation success rate
+      </strong>
+      — percent of deterministic tasks completed without model fallback.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       OCR reuse rate
+      </strong>
+      — percent of documents transcribed and reused from cache.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Token savings by agent
+      </strong>
+      — tokens avoided attributed to Retrieval, Automation, OCR, AltLLM.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       PII routing compliance
+      </strong>
+      — percent of PII-tagged handoffs routed to cleared agents.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Targets (initial):
+    </strong>
+    Retrieval hit ratio &gt; 40% within 4 weeks; Automation success rate &gt; 80% for deterministic flows; measurable token savings &gt; 30% for targeted workflows.
+   </p>
+   <h3>
+    Security, Compliance, and Governance (updates)
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       PII gating enforcement:
+      </strong>
+      <code>
+       can_handle_pii
+      </code>
+      flag required for sensitive handoffs; HTTP service rejects sensitive writes unless agent key has clearance.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       On‑prem AltLLM option:
+      </strong>
+      provide a documented path to run local LLMs for PII-sensitive tasks; include deployment notes and cost/ops tradeoffs.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Agent capability flags:
+      </strong>
+      extend Agent Mapping Table with
+      <code>
+       can_handle_pii
+      </code>
+      ,
+      <code>
+       supports_automation
+      </code>
+      ,
+      <code>
+       supports_retrieval
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Audit extension:
+      </strong>
+      log
+      <code>
+       agent_routed
+      </code>
+      ,
+      <code>
+       retrieval_hit
+      </code>
+      ,
+      <code>
+       automation_flow_id
+      </code>
+      ,
+      <code>
+       ocr_job_id
+      </code>
+      for traceability.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Timeline and Rollout (adjusted)
+   </h3>
+   <p>
+    <strong>
+     Phased rollout with new agents (6 weeks total, minor adjustments):
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Week 1:
+      </strong>
+      finalize schemas and Agent Mapping Table including new agents; design retrieval and OCR pipelines.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Week 2:
+      </strong>
+      implement retrieval connector and OCR preprocessor; extend JSON schema.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Week 3:
+      </strong>
+      implement automation flows and routing engine; update Flask API to accept new fields.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Week 4:
+      </strong>
+      AltLLM integration and PII gating; client library updates.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Week 5:
+      </strong>
+      integration tests and test harness runs measuring token savings across scenarios.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Week 6:
+      </strong>
+      deployment, monitoring dashboards, canary rollout (start with Jules + Retrieval + OCR), and final review.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Deliverables (updated)
+   </h3>
+   <p>
+    All original deliverables plus the following artifacts ready for review:
+   </p>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Retrieval connector code and docs
+      </strong>
+      (Pinecone/Milvus example).
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Automation flow examples
+      </strong>
+      (n8n/Make sample flows).
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       OCR/transcription pipeline
+      </strong>
+      (Whisper + Tesseract scripts).
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       AltLLM integration examples
+      </strong>
+      (Claude and local LLM runtime configs).
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Routing rules engine
+      </strong>
+      in the client library.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Updated OpenAPI spec and JSON schemas
+      </strong>
+      including new fields.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Test harness scenarios
+      </strong>
+      demonstrating token savings from Retrieval/Automation/OCR.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Updated monitoring dashboard templates
+      </strong>
+      with new metrics.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       One-paragraph system prompt
+      </strong>
+      and
+      <strong>
+       short checklist
+      </strong>
+      (unchanged in intent; include
+      <code>
+       preferred_agent
+      </code>
+      and
+      <code>
+       resource_type
+      </code>
+      guidance).
+     </p>
+    </li>
+   </ul>
+   <h3>
+    One-paragraph system prompt (paste-ready, updated)
+   </h3>
+   <p>
+    <strong>
+     System directive:
+    </strong>
+    Always apply these permanent rules to every proposed step:
+    <strong>
+     (1) Delegate when feasible
+    </strong>
+    — if a task is routine, deterministic, I/O bound, retrieval-friendly, or requires OCR, assign it to the mapped agent (Automation, Retrieval, OCR, AltLLM, or existing agents) instead of running a large model;
+    <strong>
+     (2) Handoff-first
+    </strong>
+    — when delegating, produce a complete handoff package using the standard handoff template (include
+    <code>
+     resource_type
+    </code>
+    ,
+    <code>
+     preferred_agent
+    </code>
+    ,
+    <code>
+     requires_ocr
+    </code>
+    ,
+    <code>
+     can_handle_pii
+    </code>
+    ) and instruct the agent to confirm understanding, provide status updates, report outcomes, and recommend next steps;
+    <strong>
+     (3) Conservative model plan
+    </strong>
+    — for any action you perform, state the
+    <strong>
+     model tier
+    </strong>
+    ,
+    <strong>
+     effort level
+    </strong>
+    , and
+    <strong>
+     speed
+    </strong>
+    , defaulting to the lowest-cost tier that preserves quality and requiring a token-cost justification for any high-tier call; enforce caching, retrieval-first, automation-first, and a token-aware escalation path (start low, validate, then escalate) and append every delegation and model decision to the audit log for traceability.
+   </p>
+   <h3>
+    Short checklist (paste-ready, updated)
+   </h3>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Decision gate
+      </strong>
+      : Is the task deterministic, retrieval-friendly, or requires OCR?
+     </p>
+     <ul>
+      <li>
+       <p>
+        <strong>
+         Yes
+        </strong>
+        → Route to
+        <strong>
+         Automation / Retrieval / OCR
+        </strong>
+        .
+       </p>
+      </li>
+      <li>
+       <p>
+        <strong>
+         No
+        </strong>
+        → Continue below.
+       </p>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Agent mapping
+      </strong>
+      : Use Agent Mapping Table (codex, Jules, Gemini, Antigravity, Copilot, Retrieval, Automation, AltLLM, OCR).
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Handoff package
+      </strong>
+      : Include
+      <strong>
+       Task Title; Objective; Scope; Context; resource_type; requires_ocr; preferred_agent; communication plan; escalation; quality checks; permissions; owner &amp; backup.
+      </strong>
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Confirmation
+      </strong>
+      : Require receiving agent to acknowledge and list planned checkpoints.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Model plan
+      </strong>
+      : Specify
+      <strong>
+       Model Tier
+      </strong>
+      ,
+      <strong>
+       Effort
+      </strong>
+      ,
+      <strong>
+       Speed
+      </strong>
+      . Default: Tier 1, low effort, slow.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Token justification
+      </strong>
+      : Tier 3 requires one-line justification and token estimate.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Cache &amp; retrieval first
+      </strong>
+      : HEAD
+      <code>
+       /cache/{key}
+      </code>
+      → Retrieval query → Automation flow → OCR preprocess → small model.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Audit
+      </strong>
+      : Log
+      <code>
+       agent_routed
+      </code>
+      ,
+      <code>
+       retrieval_hit
+      </code>
+      ,
+      <code>
+       ocr_job_id
+      </code>
+      ,
+      <code>
+       token_estimate
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       PII
+      </strong>
+      : If
+      <code>
+       can_handle_pii
+      </code>
+      true, route to cleared AltLLM or on‑prem runtime.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Periodic review
+      </strong>
+      : Weekly review of retrieval hit ratio, automation success, and Tier 3 calls.
+     </p>
+    </li>
+   </ul>
+   <p>
+    If you’d like, I can now:
+   </p>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       (A)
+      </strong>
+      produce the updated OpenAPI spec and JSON schema diffs that include the new fields;
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       (B)
+      </strong>
+      generate the Retrieval connector and OCR preprocessor reference code; or
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       (C)
+      </strong>
+      produce a short demo script that simulates a workflow (OCR → Retrieval → Automation → cache) and reports expected token savings.
+     </p>
+    </li>
+   </ul>
+   <p>
+    Which of these would you like me to prepare next?
+   </p>
+   <h5>
+    You said
+   </h5>
+   Draft a concise comprehensive summary of implementation proposal/plan. Remove references to time/timing/deadlines/meetings/governance/effort/budget/risks/mitigation/policy/PII/compliance/permissions/security/rollout, but retain condensed implementation plan/phases/flow. Emphasize tokens savings. Include tracking associated metrics. Include agent mapping, agent integration, actionable steps, routing/delegation/escalation, schema, implementation points. Include a one-paragraph system prompt and checklist. Also include OpenAPI spec and json schema diffs
+   <h6>
+    Copilot said
+   </h6>
+   <h3>
+    Summary
+   </h3>
+   <p>
+    A compact implementation plan to build a
+    <strong>
+     shared agent cache and validated handoff system
+    </strong>
+    that routes work to the most token‑efficient agent, reuses deterministic outputs, and minimizes redundant model calls. Core components: a
+    <strong>
+     local HTTP cache
+    </strong>
+    backed by
+    <strong>
+     SQLite
+    </strong>
+    , a
+    <strong>
+     client library
+    </strong>
+    for fingerprinting and routing,
+    <strong>
+     JSON handoffs
+    </strong>
+    with schema validation, connectors for
+    <strong>
+     Retrieval (vector DB)
+    </strong>
+    ,
+    <strong>
+     Automation/RPA
+    </strong>
+    ,
+    <strong>
+     OCR/Transcription
+    </strong>
+    , and
+    <strong>
+     AltLLM
+    </strong>
+    options, and integrations for existing agents
+    <strong>
+     codex, Jules, Gemini, Antigravity, Copilot
+    </strong>
+    . The design prioritizes token savings via cache hits, retrieval-first flows, automation for I/O, and OCR preprocessing before model use.
+   </p>
+   <h3>
+    Architecture and flow
+   </h3>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Component
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Role
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Why it saves tokens
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        HTTP cache + SQLite
+       </strong>
+      </th>
+      <td>
+       Central read/write store for handoffs and model outputs
+      </td>
+      <td>
+       Reuse responses; avoid repeated model calls
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Client library
+       </strong>
+      </th>
+      <td>
+       Fingerprinting, HEAD-first checks, conditional GETs
+      </td>
+      <td>
+       Small checks avoid full model prompts
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Retrieval (vector DB)
+       </strong>
+      </th>
+      <td>
+       Serve context and answers from vectors
+      </td>
+      <td>
+       Replaces many model-context calls with cheap queries
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Automation / RPA
+       </strong>
+      </th>
+      <td>
+       Deterministic I/O and API orchestration
+      </td>
+      <td>
+       Executes tasks without model usage
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        OCR / Transcription
+       </strong>
+      </th>
+      <td>
+       Convert audio/images to text before modeling
+      </td>
+      <td>
+       Reduces noisy prompts and repeated transcription calls
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        AltLLM
+       </strong>
+      </th>
+      <td>
+       Claude/OpenAI alternatives and local LLMs
+      </td>
+      <td>
+       Use smaller or on‑prem models for synthesis when appropriate
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <p>
+    <strong>
+     Flow (read → route → act → cache):
+    </strong>
+   </p>
+   <ol>
+    <li>
+     <p>
+      <strong>
+       Compute fingerprint
+      </strong>
+      for input.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       HEAD
+      </strong>
+      <code>
+       /cache/{key}
+      </code>
+      to check freshness.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       If hit
+      </strong>
+      → use cached artifact.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       If miss
+      </strong>
+      → route by policy: Automation → Retrieval → OCR → AltLLM small → Tiered model escalation.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Write result
+      </strong>
+      to cache with metadata and audit entry.
+     </p>
+    </li>
+   </ol>
+   <h3>
+    Agent mapping and integration
+   </h3>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Agent Key
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Primary use
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Integration points
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        codex
+       </strong>
+      </th>
+      <td>
+       Code generation
+      </td>
+      <td>
+       Client library; cache code snippets; store test outputs
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Jules
+       </strong>
+      </th>
+      <td>
+       Data ingestion
+      </td>
+      <td>
+       ETL connectors; write parsed data to cache
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Gemini
+       </strong>
+      </th>
+      <td>
+       Creative synthesis
+      </td>
+      <td>
+       Use for drafts; cache intermediate outputs
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Antigravity
+       </strong>
+      </th>
+      <td>
+       Automation
+      </td>
+      <td>
+       Trigger workflows; post results to cache
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Copilot
+       </strong>
+      </th>
+      <td>
+       Code execution
+      </td>
+      <td>
+       Run CI tasks; cache run artifacts
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Retrieval
+       </strong>
+      </th>
+      <td>
+       Vector DB
+      </td>
+      <td>
+       Query vectors; return context snippets
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Automation
+       </strong>
+      </th>
+      <td>
+       n8n/Make/RPA
+      </td>
+      <td>
+       Execute deterministic flows; return structured outputs
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        AltLLM
+       </strong>
+      </th>
+      <td>
+       Claude/OpenAI/local LLMs
+      </td>
+      <td>
+       Small-model synthesis; on‑prem for sensitive tasks
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        OCR
+       </strong>
+      </th>
+      <td>
+       Whisper/Tesseract
+      </td>
+      <td>
+       Preprocess documents/audio; write normalized text to cache
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <p>
+    <strong>
+     Integration notes
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      All agents call the
+      <strong>
+       HTTP cache API
+      </strong>
+      for reads/writes.
+     </p>
+    </li>
+    <li>
+     <p>
+      Client library exposes
+      <code>
+       fingerprint()
+      </code>
+      ,
+      <code>
+       head_check()
+      </code>
+      ,
+      <code>
+       get_or_route()
+      </code>
+      helpers.
+     </p>
+    </li>
+    <li>
+     <p>
+      Connectors: vectorizer for Retrieval, workflow triggers for Automation, OCR preprocessor that writes normalized text to cache.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Routing, delegation, and escalation rules
+   </h3>
+   <p>
+    <strong>
+     Routing priority (fast → expensive):
+    </strong>
+   </p>
+   <ol>
+    <li>
+     <p>
+      <strong>
+       Cache hit
+      </strong>
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Automation / RPA
+      </strong>
+      for deterministic I/O
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Retrieval / Vector DB
+      </strong>
+      for context answers
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       OCR / Transcription
+      </strong>
+      for document/audio preprocessing
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       AltLLM small
+      </strong>
+      for low-cost synthesis
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Tiered model escalation
+      </strong>
+      : Tier 1 → Tier 2 → Tier 3 only with token estimate
+     </p>
+    </li>
+   </ol>
+   <p>
+    <strong>
+     Delegation criteria
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Delegate when task is deterministic, I/O-bound, retrieval-friendly, or requires OCR.
+     </p>
+    </li>
+    <li>
+     <p>
+      Prefer automation for API/ETL tasks and retrieval for knowledge lookups.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Escalation policy
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      If delegated agent fails acceptance checks, fallback to AltLLM small.
+     </p>
+    </li>
+    <li>
+     <p>
+      Tier 3 model calls require a one-line token estimate logged in the audit.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Schemas and OpenAPI diffs
+   </h3>
+   <h4>
+    JSON Schema diffs (additions)
+   </h4>
+   json
+   <pre><code>{
+  "added_fields": {
+    "preferred_agent": {"type":"string"},
+    "resource_type": {"type":"string"},
+    "requires_ocr": {"type":"boolean"},
+    "retrieval_query": {"type":"string"},
+    "can_handle_pii": {"type":"boolean"},
+    "token_estimate": {"type":"integer"}
+  }
+}
+</code></pre>
+   <h4>
+    Minimal JSON handoff schema (compact)
+   </h4>
+   json
+   <pre><code>{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "type":"object",
+  "required":["task_id","title","objective","owner","created_at","ttl_seconds"],
+  "properties":{
+    "task_id":{"type":"string"},
+    "title":{"type":"string"},
+    "objective":{"type":"string"},
+    "owner":{"type":"string"},
+    "created_at":{"type":"string","format":"date-time"},
+    "ttl_seconds":{"type":"integer","minimum":60},
+    "resource_type":{"type":"string"},
+    "preferred_agent":{"type":"string"},
+    "requires_ocr":{"type":"boolean"},
+    "retrieval_query":{"type":"string"},
+    "token_estimate":{"type":"integer"},
+    "fingerprint":{"type":"string"}
+  },
+  "additionalProperties":false
+}
+</code></pre>
+   <h4>
+    OpenAPI spec diff (core endpoints)
+   </h4>
+   yaml
+   <pre><code>openapi: 3.0.0
+info:
+  title: Agent Cache API
+  version: 1.0.0
+paths:
+  /cache:
+    post:
+      summary: Store validated handoff or response
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Handoff'
+      responses:
+        '201':
+          description: Created
+  /cache/{key}:
+    get:
+      summary: Retrieve cached object if not expired
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK}
+        '304': {description: Not Modified}
+    head:
+      summary: Check metadata/freshness
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: Metadata}
+    delete:
+      summary: Invalidate cache key
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '204': {description: Deleted}
+  /search:
+    get:
+      summary: Query cache by metadata
+      parameters:
+        - name: agent
+          in: query
+          schema: {type: string}
+        - name: fingerprint
+          in: query
+          schema: {type: string}
+      responses:
+        '200': {description: Results}
+components:
+  schemas:
+    Handoff:
+      type: object
+      required: [task_id,title,objective,owner,created_at,ttl_seconds]
+      properties:
+        task_id: {type: string}
+        title: {type: string}
+        objective: {type: string}
+        owner: {type: string}
+        created_at: {type: string, format: date-time}
+        ttl_seconds: {type: integer}
+        resource_type: {type: string}
+        preferred_agent: {type: string}
+        requires_ocr: {type: boolean}
+        retrieval_query: {type: string}
+        token_estimate: {type: integer}
+        fingerprint: {type: string}
+</code></pre>
+   <h3>
+    Implementation phases and actionable steps
+   </h3>
+   <p>
+    <strong>
+     Phase A — Core infra and client
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Implement HTTP cache service with endpoints
+      <code>
+       POST /cache
+      </code>
+      ,
+      <code>
+       GET/HEAD/DELETE /cache/{key}
+      </code>
+      ,
+      <code>
+       GET /search
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      Back SQLite in WAL mode and add
+      <code>
+       cache
+      </code>
+      and
+      <code>
+       audit
+      </code>
+      tables.
+     </p>
+    </li>
+    <li>
+     <p>
+      Build client library with
+      <code>
+       fingerprint()
+      </code>
+      ,
+      <code>
+       head_check()
+      </code>
+      ,
+      <code>
+       conditional_get()
+      </code>
+      ,
+      <code>
+       write_cache()
+      </code>
+      .
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Phase B — Retrieval, OCR, Automation connectors
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Add vector DB connector and vectorization pipeline.
+     </p>
+    </li>
+    <li>
+     <p>
+      Add OCR/transcription preprocessor that writes normalized text to cache.
+     </p>
+    </li>
+    <li>
+     <p>
+      Add Automation/RPA flows for deterministic tasks and API orchestration.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Phase C — Agent integrations and routing engine
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Integrate codex, Jules, Gemini, Antigravity, Copilot to use client library.
+     </p>
+    </li>
+    <li>
+     <p>
+      Implement routing engine in client: cache → automation → retrieval → OCR → AltLLM → tiered models.
+     </p>
+    </li>
+    <li>
+     <p>
+      Add audit logging for every write and model call including
+      <code>
+       modelTier
+      </code>
+      and
+      <code>
+       tokenEstimate
+      </code>
+      .
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Phase D — Test harness and metrics
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Create scenarios to measure token savings comparing baseline vs optimized flow.
+     </p>
+    </li>
+    <li>
+     <p>
+      Collect metrics: cache hit ratio, retrieval hit ratio, automation success rate, OCR reuse rate, token savings by agent, Tier 3 call frequency.
+     </p>
+    </li>
+   </ul>
+   <p>
+    <strong>
+     Actionable checklist for first integration
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      Add Agent Mapping Table entries for all agents.
+     </p>
+    </li>
+    <li>
+     <p>
+      Implement fingerprinting and HEAD-first logic in client.
+     </p>
+    </li>
+    <li>
+     <p>
+      Wire one deterministic workflow: ingest CSV → Automation → write to cache → verify cache hit on repeat.
+     </p>
+    </li>
+    <li>
+     <p>
+      Run test harness and record token savings.
+     </p>
+    </li>
+   </ul>
+   <h3>
+    Metrics to track (token-focused)
+   </h3>
+   <table>
+    <thead>
+     <tr>
+      <th>
+       <strong>
+        Metric
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Purpose
+       </strong>
+      </th>
+      <th>
+       <strong>
+        Key fields
+       </strong>
+      </th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <th>
+       <strong>
+        Cache hit ratio
+       </strong>
+      </th>
+      <td>
+       Percent of requests served from cache
+      </td>
+      <td>
+       <code>
+        key
+       </code>
+       ,
+       <code>
+        hit
+       </code>
+       ,
+       <code>
+        timestamp
+       </code>
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Retrieval hit ratio
+       </strong>
+      </th>
+      <td>
+       Percent of queries satisfied by vector DB
+      </td>
+      <td>
+       <code>
+        retrieval_query
+       </code>
+       ,
+       <code>
+        hit
+       </code>
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Automation success rate
+       </strong>
+      </th>
+      <td>
+       Percent deterministic tasks completed without model fallback
+      </td>
+      <td>
+       <code>
+        flow_id
+       </code>
+       ,
+       <code>
+        success
+       </code>
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        OCR reuse rate
+       </strong>
+      </th>
+      <td>
+       Percent of documents reused from OCR cache
+      </td>
+      <td>
+       <code>
+        ocr_job_id
+       </code>
+       ,
+       <code>
+        reuse_count
+       </code>
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Token savings
+       </strong>
+      </th>
+      <td>
+       Tokens avoided per period vs baseline
+      </td>
+      <td>
+       <code>
+        tokens_baseline
+       </code>
+       ,
+       <code>
+        tokens_actual
+       </code>
+      </td>
+     </tr>
+     <tr>
+      <th>
+       <strong>
+        Tier 3 calls
+       </strong>
+      </th>
+      <td>
+       Frequency and token estimates for high-cost calls
+      </td>
+      <td>
+       <code>
+        modelTier
+       </code>
+       ,
+       <code>
+        tokenEstimate
+       </code>
+      </td>
+     </tr>
+    </tbody>
+   </table>
+   <p>
+    Collect metrics in the audit table and export CSVs for analysis.
+   </p>
+   <h3>
+    One-paragraph system prompt and short checklist
+   </h3>
+   <p>
+    <strong>
+     System prompt (one paragraph):
+    </strong>
+    Always apply these permanent rules to every proposed step:
+    <strong>
+     (1) Delegate when feasible
+    </strong>
+    — if a task is deterministic, I/O bound, retrieval-friendly, or requires OCR, route it to the mapped agent (Automation, Retrieval, OCR, AltLLM, or existing agents) instead of invoking a high-cost model;
+    <strong>
+     (2) Handoff-first
+    </strong>
+    — when delegating, produce a validated JSON handoff including
+    <code>
+     resource_type
+    </code>
+    ,
+    <code>
+     preferred_agent
+    </code>
+    ,
+    <code>
+     requires_ocr
+    </code>
+    ,
+    <code>
+     retrieval_query
+    </code>
+    , and
+    <code>
+     token_estimate
+    </code>
+    , and require the receiving agent to confirm understanding and provide status updates;
+    <strong>
+     (3) Conservative model plan
+    </strong>
+    — for any in-chat action state the
+    <strong>
+     model tier
+    </strong>
+    ,
+    <strong>
+     effort
+    </strong>
+    , and
+    <strong>
+     speed
+    </strong>
+    , default to the lowest-cost tier that preserves quality, require a one-line token estimate for any high-tier call, enforce cache-first and retrieval-first routing, and append every decision to the audit log.
+   </p>
+   <p>
+    <strong>
+     Short checklist (paste-ready):
+    </strong>
+   </p>
+   <ul>
+    <li>
+     <p>
+      <strong>
+       Decision gate:
+      </strong>
+      HEAD
+      <code>
+       /cache/{key}
+      </code>
+      → if hit use cache.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Route:
+      </strong>
+      Automation → Retrieval → OCR → AltLLM small → Tiered models.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Handoff fields:
+      </strong>
+      <code>
+       task_id; title; objective; owner; created_at; ttl_seconds; resource_type; preferred_agent; requires_ocr; retrieval_query; token_estimate; fingerprint
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Confirmation:
+      </strong>
+      Require agent ack and planned checkpoints.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Model plan:
+      </strong>
+      State
+      <code>
+       modelTier
+      </code>
+      ,
+      <code>
+       effort
+      </code>
+      ,
+      <code>
+       speed
+      </code>
+      ; Tier 3 needs token estimate.
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Audit:
+      </strong>
+      Log
+      <code>
+       actor
+      </code>
+      ,
+      <code>
+       action
+      </code>
+      ,
+      <code>
+       modelTier
+      </code>
+      ,
+      <code>
+       tokenEstimate
+      </code>
+      ,
+      <code>
+       agent_routed
+      </code>
+      ,
+      <code>
+       retrieval_hit
+      </code>
+      ,
+      <code>
+       ocr_job_id
+      </code>
+      .
+     </p>
+    </li>
+    <li>
+     <p>
+      <strong>
+       Measure:
+      </strong>
+      Record cache hit ratio, retrieval hit ratio, automation success, OCR reuse, and token savings.
+     </p>
+    </li>
+   </ul>
+   <p>
+    If you want, I can now produce the
+    <strong>
+     full OpenAPI YAML file
+    </strong>
+    , the
+    <strong>
+     complete JSON Schema file
+    </strong>
+    , and a
+    <strong>
+     minimal Flask + SQLite reference implementation
+    </strong>
+    as downloadable artifacts.
+   </p>
+   <h5>
+    You said
+   </h5>
+   full OpenAPI YAML file and, the complete JSON Schema file
+   <h6>
+    Copilot said
+   </h6>
+   <h3>
+    OpenAPI YAML file
+   </h3>
+   yaml
+   <pre><code>openapi: 3.0.0
+info:
+  title: Agent Cache API
+  version: 1.0.0
+  description: HTTP cache API for validated JSON handoffs and reusable agent responses.
+servers:
+  - url: http://localhost:8000
+paths:
+  /cache:
+    post:
+      summary: Store validated handoff or response
+      description: Validate payload against Handoff schema, store in SQLite, return key, etag, and expiresAt.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Handoff'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  key:
+                    type: string
+                  etag:
+                    type: string
+                  expiresAt:
+                    type: string
+                    format: date-time
+  /cache/{key}:
+    get:
+      summary: Retrieve cached object if not expired
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CachedObject'
+        '304':
+          description: Not Modified
+        '404':
+          description: Not Found
+    head:
+      summary: Check metadata and freshness
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Metadata returned
+          headers:
+            ETag:
+              schema:
+                type: string
+            Expires-At:
+              schema:
+                type: string
+                format: date-time
+        '404':
+          description: Not Found
+    delete:
+      summary: Invalidate cache key
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Deleted
+  /search:
+    get:
+      summary: Query cache by metadata
+      parameters:
+        - name: agent
+          in: query
+          schema:
+            type: string
+        - name: fingerprint
+          in: query
+          schema:
+            type: string
+        - name: resource_type
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CachedObjectSummary'
+components:
+  schemas:
+    Handoff:
+      type: object
+      required:
+        - task_id
+        - title
+        - objective
+        - owner
+        - created_at
+        - ttl_seconds
+      properties:
+        task_id:
+          type: string
+          description: Unique task identifier
+        title:
+          type: string
+        objective:
+          type: string
+        owner:
+          type: string
+          description: Agent key or owner name
+        created_at:
+          type: string
+          format: date-time
+        ttl_seconds:
+          type: integer
+          minimum: 60
+        resource_type:
+          type: string
+          description: document, audio, query, etl, etc.
+        preferred_agent:
+          type: string
+          description: Suggested routing target (e.g., Retrieval, Automation, OCR)
+        requires_ocr:
+          type: boolean
+        retrieval_query:
+          type: string
+        token_estimate:
+          type: integer
+          description: Required when modelTier is high or Tier 3 is requested
+        fingerprint:
+          type: string
+          description: SHA-256 of normalized input
+        scope:
+          type: object
+          description: Deliverables and acceptance criteria
+        approach:
+          type: string
+        communication:
+          type: object
+          properties:
+            confirm_by:
+              type: integer
+              description: hours to confirm
+            status_frequency:
+              type: string
+        escalation:
+          type: object
+          properties:
+            after_hours:
+              type: integer
+            owner:
+              type: string
+        quality_checks:
+          type: string
+        permissions:
+          type: string
+        backup:
+          type: string
+      additionalProperties: false
+    CachedObject:
+      type: object
+      properties:
+        key:
+          type: string
+        payload:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        etag:
+          type: string
+        metadata:
+          type: object
+    CachedObjectSummary:
+      type: object
+      properties:
+        key:
+          type: string
+        agent_key:
+          type: string
+        resource_type:
+          type: string
+        fingerprint:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+security:
+  - ApiKeyAuth: []
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+</code></pre>
+   <h3>
+    Complete JSON Schema file
+   </h3>
+   json
+   <pre><code>{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Handoff",
+  "type": "object",
+  "required": [
+    "task_id",
+    "title",
+    "objective",
+    "owner",
+    "created_at",
+    "ttl_seconds"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Unique task identifier"
+    },
+    "title": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Agent key or owner name"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ttl_seconds": {
+      "type": "integer",
+      "minimum": 60
+    },
+    "resource_type": {
+      "type": "string",
+      "description": "document, audio, query, etl, etc."
+    },
+    "preferred_agent": {
+      "type": "string",
+      "description": "Suggested routing target (e.g., Retrieval, Automation, OCR)"
+    },
+    "requires_ocr": {
+      "type": "boolean"
+    },
+    "retrieval_query": {
+      "type": "string"
+    },
+    "token_estimate": {
+      "type": "integer",
+      "description": "Required when modelTier is high or Tier 3 is requested"
+    },
+    "fingerprint": {
+      "type": "string",
+      "description": "SHA-256 of normalized input"
+    },
+    "scope": {
+      "type": "object",
+      "description": "Deliverables and acceptance criteria"
+    },
+    "approach": {
+      "type": "string"
+    },
+    "communication": {
+      "type": "object",
+      "properties": {
+        "confirm_by": {
+          "type": "integer",
+          "description": "hours to confirm"
+        },
+        "status_frequency": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "escalation": {
+      "type": "object",
+      "properties": {
+        "after_hours": {
+          "type": "integer"
+        },
+        "owner": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "quality_checks": {
+      "type": "string"
+    },
+    "permissions": {
+      "type": "string"
+    },
+    "backup": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {}
+}
+</code></pre>
+   <p>
+    I can package these two files into review-ready artifacts and produce supporting files (OpenAPI YAML file as a downloadable asset, JSON Schema file, and a minimal reference server). If you want that, I will start the implementation task and prepare the files.
+   </p>
+   <img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/>
+   <label>
+    Continue the conversation
+   </label>
+  </main>
+  <img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/>
+ </body>
+</html>
